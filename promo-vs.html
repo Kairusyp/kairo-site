@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kairo v1.2 — Before vs After 9:16 Motion Promo (1080×1920)</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================================================
+       Studio Viewport & 9:16 Stage Scaling (Zero Scrollbars for OBS)
+       ======================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020307;
+      color: #f4f7fd;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .studio {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 20px;
+    }
+
+    .stage-slot {
+      position: relative;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Logical 1080x1920 (9:16) Vertical Stage — ZERO UI chrome inside */
+    .stage {
+      position: absolute;
+      width: 1080px;
+      height: 1920px;
+      left: 50%;
+      top: 50%;
+      transform-origin: center center;
+      overflow: hidden;
+      background: #050812;
+      box-shadow: 0 0 0 1px rgba(186, 230, 253, 0.14), 0 36px 100px rgba(0, 0, 0, 0.88);
+      isolation: isolate;
+    }
+
+    /* ========================================================================
+       LAYER A: "BEFORE" World (Flat, Dreary Light-Gray Planner — Scene 1)
+       ======================================================================== */
+    .before-world {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: #e6e8ec;
+      color: #2b303a;
+      font-family: Arial, "Segoe UI", Tahoma, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      padding: 120px 72px;
+      will-change: clip-path, opacity, transform, filter;
+    }
+
+    .before-caption {
+      margin: 0;
+      text-align: center;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #4b5563;
+      max-width: 880px;
+      will-change: transform, opacity;
+    }
+
+    .before-app {
+      width: 880px;
+      background: #ffffff;
+      border: 3px solid #cbd2dc;
+      border-radius: 10px;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    .before-app-bar {
+      padding: 28px 36px;
+      background: #d9dde3;
+      border-bottom: 2px solid #c3c9d2;
+      font-size: 34px;
+      font-weight: 700;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .before-app-date {
+      font-size: 26px;
+      font-weight: 400;
+      color: #6b7280;
+    }
+
+    .before-list {
+      list-style: none;
+      margin: 0;
+      padding: 20px 36px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .before-item {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 34px 8px;
+      border-bottom: 2px solid #eceff3;
+      font-size: 46px;
+      color: #374151;
+      will-change: opacity, transform;
+    }
+
+    .before-item:last-child {
+      border-bottom: none;
+    }
+
+    .before-box {
+      width: 44px;
+      height: 44px;
+      border: 3px solid #9ca3af;
+      border-radius: 5px;
+      background: #f9fafb;
+      flex-shrink: 0;
+    }
+
+    .before-footer {
+      padding: 22px 36px;
+      background: #f3f4f6;
+      border-top: 2px solid #e2e5ea;
+      font-size: 24px;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    /* ========================================================================
+       LAYER B: Transition Effects (Diagonal Frost Wipe Beam + Shatter Canvas)
+       ======================================================================== */
+    .frost-beam {
+      position: absolute;
+      width: 2400px;
+      height: 220px;
+      left: -660px;
+      top: 0;
+      z-index: 36;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(56, 189, 248, 0) 0%,
+        rgba(56, 189, 248, 0.58) 32%,
+        rgba(240, 249, 255, 0.96) 50%,
+        rgba(125, 211, 252, 0.62) 68%,
+        rgba(56, 189, 248, 0) 100%
+      );
+      filter: blur(8px);
+      will-change: transform, opacity;
+    }
+
+    .shatter-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 38;
+      pointer-events: none;
+    }
+
+    /* ========================================================================
+       LAYER C: "AFTER" World (Dark Liquid Glass + Snow + Garland)
+       ======================================================================== */
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 14%, rgba(56, 189, 248, 0.16), transparent 56%),
+        #050812;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .bg-orb--ice {
+      width: 1040px;
+      height: 1040px;
+      top: -240px;
+      left: -200px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(14, 165, 233, 0.12) 46%, transparent 70%);
+    }
+
+    .bg-orb--indigo {
+      width: 1020px;
+      height: 1020px;
+      top: 420px;
+      right: -280px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.30) 0%, rgba(79, 70, 229, 0.10) 48%, transparent 70%);
+    }
+
+    .bg-orb--silver {
+      width: 960px;
+      height: 960px;
+      bottom: -240px;
+      left: 60px;
+      background: radial-gradient(circle, rgba(203, 213, 225, 0.24) 0%, rgba(56, 189, 248, 0.08) 48%, transparent 70%);
+    }
+
+    .stage-snow {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .stage.no-snow .stage-snow,
+    .stage.no-snow .stage-garland {
+      opacity: 0;
+    }
+
+    .stage-garland {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 82px;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0.90;
+      transition: opacity 0.45s ease;
+    }
+
+    .g-bulb { will-change: opacity; }
+    .g-a { animation: gTwinkle 3.4s ease-in-out infinite alternate; }
+    .g-b { animation: gTwinkle 4.2s ease-in-out 0.8s infinite alternate; }
+    .g-c { animation: gTwinkle 3.8s ease-in-out 1.5s infinite alternate; }
+
+    @keyframes gTwinkle {
+      0% { opacity: 0.46; }
+      100% { opacity: 1; }
+    }
+
+    /* ========================================================================
+       Liquid Glass Primitives (Inside 9:16 Stage)
+       ======================================================================== */
+    .glass-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 30px;
+      border-radius: 999px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      background:
+        linear-gradient(135deg, rgba(224, 242, 254, 0.16), rgba(255, 255, 255, 0.03)),
+        rgba(12, 20, 36, 0.64);
+      border: 1.5px solid rgba(186, 230, 253, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 14px 36px rgba(0, 0, 0, 0.44);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px 40px;
+      border-radius: 999px;
+      font-size: 31px;
+      font-weight: 650;
+      color: #e8f5ff;
+      background:
+        linear-gradient(135deg, rgba(224, 242, 254, 0.18) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(56, 189, 248, 0.12) 100%),
+        rgba(12, 20, 36, 0.68);
+      border: 1.5px solid rgba(186, 230, 253, 0.34);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
+        0 20px 54px rgba(0, 0, 0, 0.50),
+        0 0 42px rgba(56, 189, 248, 0.18);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+    }
+
+    .glass-window {
+      position: relative;
+      padding: 18px 18px 20px;
+      border-radius: 36px;
+      background:
+        linear-gradient(135deg, rgba(224, 242, 254, 0.18) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(56, 189, 248, 0.12) 100%),
+        rgba(12, 18, 32, 0.68);
+      border: 2px solid rgba(186, 230, 253, 0.30);
+      box-shadow:
+        inset 0 2px 0 rgba(240, 249, 255, 0.48),
+        inset 0 -1px 0 rgba(125, 211, 252, 0.14),
+        0 40px 105px rgba(0, 0, 0, 0.68),
+        0 0 70px rgba(56, 189, 248, 0.22);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      overflow: hidden;
+    }
+
+    .glass-window img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .win-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px 10px;
+    }
+
+    .win-dots i {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      display: block;
+    }
+
+    .glass-phone {
+      position: relative;
+      padding: 14px;
+      border-radius: 52px;
+      background:
+        linear-gradient(135deg, rgba(224, 242, 254, 0.22) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(56, 189, 248, 0.14) 100%),
+        rgba(10, 17, 30, 0.76);
+      border: 2px solid rgba(196, 232, 255, 0.32);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.50),
+        0 44px 110px rgba(0, 0, 0, 0.74),
+        0 0 60px rgba(56, 189, 248, 0.22);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      overflow: hidden;
+    }
+
+    .glass-phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .phone-pill {
+      width: 78px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      margin: 2px auto 11px;
+    }
+
+    .sheen-sweep {
+      position: absolute;
+      inset: -45%;
+      width: 46%;
+      background: linear-gradient(90deg, transparent, rgba(240, 249, 255, 0.26), transparent);
+      transform: translate3d(-180%, 0, 0) rotate(22deg);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* ========================================================================
+       AFTER Scenes (3, 4, 5)
+       ======================================================================== */
+    .scene {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 112px 58px;
+      perspective: 1800px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .scene-title {
+      margin: 0;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.07;
+      background: linear-gradient(180deg, #ffffff 18%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      will-change: transform, opacity, filter;
+    }
+
+    /* --- Scene 3 (3.3 – 7.0s): AFTER — PC Liquid Glass --- */
+    .s3-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 54px;
+      perspective: 1800px;
+    }
+
+    .s3-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .s3-title {
+      font-size: 80px;
+      max-width: 940px;
+    }
+
+    .s3-mockup {
+      width: 960px;
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+    }
+
+    /* --- Scene 4 (7.0 – 9.8s): AFTER — Android + Live Sync --- */
+    .s4-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 38px;
+      perspective: 1800px;
+    }
+
+    .s4-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .s4-title {
+      font-size: 72px;
+      max-width: 940px;
+    }
+
+    .s4-sync-stage {
+      position: relative;
+      width: 960px;
+      height: 920px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .s4-pc-mini {
+      position: absolute;
+      width: 680px;
+      left: -14px;
+      top: 44px;
+      z-index: 1;
+      will-change: transform, opacity;
+    }
+
+    .s4-phone-sub {
+      position: absolute;
+      width: 318px;
+      left: 34px;
+      bottom: 18px;
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+
+    .s4-phone-main {
+      position: absolute;
+      width: 416px;
+      right: 14px;
+      top: 26px;
+      z-index: 3;
+      will-change: transform, opacity;
+    }
+
+    /* Animated Live Sync Bridge Badge between PC and Android */
+    .sync-bridge {
+      position: absolute;
+      left: 50%;
+      top: 470px;
+      margin-left: -255px;
+      width: 510px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 20px 32px;
+      border-radius: 999px;
+      background:
+        linear-gradient(135deg, rgba(224, 242, 254, 0.22), rgba(56, 189, 248, 0.14)),
+        rgba(8, 16, 30, 0.86);
+      border: 2px solid rgba(125, 211, 252, 0.56);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.50),
+        0 24px 64px rgba(0, 0, 0, 0.70),
+        0 0 54px rgba(56, 189, 248, 0.36);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      will-change: transform, opacity;
+    }
+
+    .sync-icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.24);
+      border: 1.5px solid rgba(186, 230, 253, 0.52);
+      flex-shrink: 0;
+    }
+
+    .sync-spin {
+      display: block;
+      will-change: transform;
+    }
+
+    .sync-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sync-label {
+      font-size: 27px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .sync-sub {
+      font-size: 20px;
+      font-weight: 600;
+      color: #7dd3fc;
+    }
+
+    .s4-chips {
+      display: flex;
+      gap: 16px;
+      will-change: transform, opacity;
+    }
+
+    .mini-chip {
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 26px;
+      font-weight: 600;
+      color: rgba(235, 244, 255, 0.92);
+      background: rgba(14, 22, 38, 0.68);
+      border: 1.5px solid rgba(196, 232, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* --- Scene 5 (9.8 – 12.5s): Finale --- */
+    .s5-card {
+      position: relative;
+      overflow: hidden;
+      width: 890px;
+      padding: 78px 62px;
+      border-radius: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(224, 242, 254, 0.20) 0%, rgba(255, 255, 255, 0.04) 44%, rgba(56, 189, 248, 0.14) 100%),
+        rgba(9, 15, 28, 0.78);
+      border: 2px solid rgba(214, 236, 255, 0.34);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.52),
+        0 48px 130px rgba(0, 0, 0, 0.76),
+        0 0 96px rgba(56, 189, 248, 0.26);
+      backdrop-filter: blur(28px) saturate(155%);
+      -webkit-backdrop-filter: blur(28px) saturate(155%);
+      will-change: transform, opacity, filter;
+    }
+
+    .s5-icon-wrap {
+      width: 162px;
+      height: 162px;
+      padding: 16px;
+      border-radius: 42px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(224, 242, 254, 0.36);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+        0 24px 60px rgba(0, 0, 0, 0.54),
+        0 0 48px rgba(56, 189, 248, 0.28);
+    }
+
+    .s5-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      display: block;
+    }
+
+    .s5-brand {
+      margin: 0;
+      font-size: 94px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      background: linear-gradient(180deg, #ffffff 18%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .s5-sub {
+      margin: 0;
+      font-size: 33px;
+      font-weight: 500;
+      color: rgba(220, 236, 252, 0.78);
+    }
+
+    .s5-url {
+      padding: 20px 46px;
+      border-radius: 999px;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1.5px solid rgba(125, 211, 252, 0.50);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 0 38px rgba(56, 189, 248, 0.26);
+    }
+
+    .s5-cta {
+      margin: 6px 0 0;
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 0 36px rgba(125, 211, 252, 0.48);
+      will-change: transform, opacity;
+    }
+
+    /* ========================================================================
+       External OBS Control Panel (Strictly OUTSIDE the 9:16 Frame)
+       ======================================================================== */
+    .controls-panel {
+      width: 314px;
+      flex: 0 0 auto;
+      padding: 22px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        rgba(13, 18, 31, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 60px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .panel-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+
+    .panel-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f4f7fd;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(125, 211, 252, 0.48);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.98);
+    }
+
+    .ctrl-btn--primary {
+      background: linear-gradient(180deg, #bae6fd, #38bdf8);
+      color: #04131e;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .ctrl-btn--primary:hover {
+      background: linear-gradient(180deg, #e0f2fe, #7dd3fc);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+      color: rgba(236, 243, 255, 0.86);
+      cursor: pointer;
+    }
+
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: background-color 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.22s ease;
+    }
+
+    .toggle-row input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toggle-row input:checked + .switch {
+      background: #38bdf8;
+    }
+
+    .toggle-row input:checked + .switch::after {
+      transform: translateX(18px);
+    }
+
+    .timeline-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: rgba(226, 236, 252, 0.72);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-slider {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .scene-jumps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .jump-btn {
+      padding: 6px 0;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: rgba(226, 236, 252, 0.76);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .jump-btn:hover,
+    .jump-btn.is-active {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(125, 211, 252, 0.52);
+      color: #ffffff;
+    }
+
+    .panel-hint {
+      margin: 0;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: rgba(210, 224, 245, 0.52);
+    }
+
+    @media (max-width: 900px) {
+      .studio {
+        flex-direction: column;
+        gap: 14px;
+        padding: 12px;
+      }
+
+      .controls-panel {
+        width: min(460px, 100%);
+        padding: 14px;
+        gap: 10px;
+      }
+
+      .panel-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio">
+    <!-- Strictly 9:16 Vertical Stage (1080x1920 logical, zero UI buttons inside) -->
+    <div class="stage-slot" id="stage-slot">
+      <div class="stage" id="stage" aria-label="Промо-сцена: Обычный планер vs Kairo 1.2 (9:16)">
+        <!-- AFTER Background World: Deep Dark Liquid Glass -->
+        <div class="stage-bg">
+          <div class="bg-orb bg-orb--ice" id="orb-ice"></div>
+          <div class="bg-orb bg-orb--indigo" id="orb-indigo"></div>
+          <div class="bg-orb bg-orb--silver" id="orb-silver"></div>
+        </div>
+
+        <!-- 60 FPS Snowfall Canvas -->
+        <canvas class="stage-snow" id="snow-canvas" width="1080" height="1920"></canvas>
+
+        <!-- Minimalist Festive Garland -->
+        <svg class="stage-garland" viewBox="0 0 1080 82" preserveAspectRatio="none" fill="none">
+          <defs>
+            <radialGradient id="vg-gold" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.96"/>
+              <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.40"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="vg-ice" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
+              <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.42"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="vg-mint" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#d1fae5" stop-opacity="0.94"/>
+              <stop offset="45%" stop-color="#10b981" stop-opacity="0.36"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M0 10 Q180 54 360 14 T720 14 T1080 10" stroke="rgba(224, 240, 255, 0.24)" stroke-width="2"/>
+          <g class="g-bulb g-a"><circle cx="96" cy="27" r="22" fill="url(#vg-gold)"/><circle cx="96" cy="27" r="4.8" fill="#fef3c7"/></g>
+          <g class="g-bulb g-b"><circle cx="228" cy="31" r="22" fill="url(#vg-ice)"/><circle cx="228" cy="31" r="4.8" fill="#e0f2fe"/></g>
+          <g class="g-bulb g-c"><circle cx="360" cy="14" r="20" fill="url(#vg-mint)"/><circle cx="360" cy="14" r="4.5" fill="#d1fae5"/></g>
+          <g class="g-bulb g-a"><circle cx="496" cy="31" r="22" fill="url(#vg-gold)"/><circle cx="496" cy="31" r="4.8" fill="#fef3c7"/></g>
+          <g class="g-bulb g-b"><circle cx="628" cy="27" r="22" fill="url(#vg-ice)"/><circle cx="628" cy="27" r="4.8" fill="#e0f2fe"/></g>
+          <g class="g-bulb g-c"><circle cx="720" cy="14" r="20" fill="url(#vg-mint)"/><circle cx="720" cy="14" r="4.5" fill="#d1fae5"/></g>
+          <g class="g-bulb g-a"><circle cx="856" cy="31" r="22" fill="url(#vg-gold)"/><circle cx="856" cy="31" r="4.8" fill="#fef3c7"/></g>
+          <g class="g-bulb g-b"><circle cx="988" cy="26" r="22" fill="url(#vg-ice)"/><circle cx="988" cy="26" r="4.8" fill="#e0f2fe"/></g>
+        </svg>
+
+        <!-- Сцена 1 (0.0 – 2.5 сек): «ДО» — Примитивный светло-серый планер -->
+        <div class="before-world" id="before-world">
+          <h1 class="before-caption" id="before-caption">Как выглядит твой планер сейчас...</h1>
+          <div class="before-app" id="before-app">
+            <div class="before-app-bar">
+              <span>Список дел</span>
+              <span class="before-app-date">Сегодня</span>
+            </div>
+            <ul class="before-list">
+              <li class="before-item" id="b-item-1"><span class="before-box"></span><span>Купить хлеб</span></li>
+              <li class="before-item" id="b-item-2"><span class="before-box"></span><span>Сделать отчёт</span></li>
+              <li class="before-item" id="b-item-3"><span class="before-box"></span><span>Позвонить</span></li>
+            </ul>
+            <div class="before-footer">Обычный список • Без синхронизации • Без стиля</div>
+          </div>
+        </div>
+
+        <!-- Сцена 2 (2.5 – 3.3 сек): Ледяная стеклянная волна + осколки -->
+        <div class="frost-beam" id="frost-beam"></div>
+        <canvas class="shatter-canvas" id="shatter-canvas" width="1080" height="1920"></canvas>
+
+        <!-- Сцена 3 (3.3 – 7.0 сек): «ПОСЛЕ» (ПК — Windows Liquid Glass) -->
+        <section class="scene" id="scene-3">
+          <div class="s3-wrap">
+            <div class="s3-head">
+              <span class="glass-eyebrow" id="s3-eyebrow">Kairo v1.2 • После</span>
+              <h2 class="scene-title s3-title" id="s3-title">Как он может выглядеть ❄️</h2>
+            </div>
+
+            <div class="s3-mockup" id="s3-mockup">
+              <div class="glass-window">
+                <div class="win-dots"><i></i><i></i><i></i></div>
+                <img src="screenshots/Kairo_bYtkEAP3P7.jpg" width="1920" height="1078" alt="Kairo v1.2 на Windows — Liquid Glass" loading="eager">
+                <span class="sheen-sweep" id="s3-sheen"></span>
+              </div>
+            </div>
+
+            <div class="glass-pill" id="s3-pill">
+              Liquid Glass • Новогодний режим • 60 FPS
+            </div>
+          </div>
+        </section>
+
+        <!-- Сцена 4 (7.0 – 9.8 сек): «ПОСЛЕ» (Android + Синхронизация ПК ⇄ Телефон) -->
+        <section class="scene" id="scene-4">
+          <div class="s4-wrap">
+            <div class="s4-head">
+              <span class="glass-eyebrow" id="s4-eyebrow">Синхронизация • Экосистема</span>
+              <h2 class="scene-title s4-title" id="s4-title">Windows + Android + Web. Без подписок</h2>
+            </div>
+
+            <div class="s4-sync-stage">
+              <div class="s4-pc-mini" id="s4-pc">
+                <div class="glass-window">
+                  <div class="win-dots"><i></i><i></i><i></i></div>
+                  <img src="screenshots/Kairo_bYtkEAP3P7.jpg" width="1920" height="1078" alt="Kairo ПК" loading="eager">
+                </div>
+              </div>
+
+              <div class="s4-phone-sub" id="s4-phone-sub">
+                <div class="glass-phone">
+                  <div class="phone-pill"></div>
+                  <img src="screenshots/photo_2026-12-02_00-28-35%20(3).jpg" width="627" height="1280" alt="Kairo Android — Привычки" loading="eager">
+                </div>
+              </div>
+
+              <div class="s4-phone-main" id="s4-phone-main">
+                <div class="glass-phone">
+                  <div class="phone-pill"></div>
+                  <img src="screenshots/photo_2026-12-02_00-28-35%20(2).jpg" width="634" height="1280" alt="Kairo Android — Неделя и масштаб сетки" loading="eager">
+                  <span class="sheen-sweep" id="s4-sheen"></span>
+                </div>
+              </div>
+
+              <!-- Animated Live Sync Indicator between PC & Android -->
+              <div class="sync-bridge" id="sync-bridge">
+                <div class="sync-icon-circle">
+                  <svg class="sync-spin" id="sync-spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                    <path d="M3 3v5h5"/>
+                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                    <path d="M16 16h5v5"/>
+                  </svg>
+                </div>
+                <div class="sync-text">
+                  <span class="sync-label">ПК ⇄ Android</span>
+                  <span class="sync-sub">Мгновенная синхронизация</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="s4-chips" id="s4-chips">
+              <span class="mini-chip">Виджеты Liquid Glass</span>
+              <span class="mini-chip">Уведомления</span>
+              <span class="mini-chip">Без подписок</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Сцена 5 (9.8 – 12.5 сек): Финал -->
+        <section class="scene" id="scene-5">
+          <div class="s5-card" id="s5-card">
+            <div class="s5-icon-wrap">
+              <img src="assets/icon.png" alt="Kairo" width="128" height="128">
+            </div>
+            <h2 class="s5-brand" id="s5-brand">Kairo v1.2 ❄️</h2>
+            <p class="s5-sub" id="s5-sub">Windows • Android • Web • Liquid Glass</p>
+            <div class="s5-url" id="s5-url">kairo-planner.netlify.app</div>
+            <p class="s5-cta" id="s5-cta">Скачать бесплатно —<br>ссылка в профиле</p>
+            <span class="sheen-sweep" id="s5-sheen"></span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- External Control Panel (strictly OUTSIDE the 9:16 stage for OBS) -->
+    <aside class="controls-panel" id="controls-panel" aria-label="Панель управления промо-роликом">
+      <div class="panel-head">
+        <h2 class="panel-title">Обычный vs Kairo 1.2</h2>
+        <span class="panel-badge">9:16 • 1080×1920</span>
+      </div>
+
+      <div class="panel-row">
+        <button type="button" class="ctrl-btn ctrl-btn--primary" id="btn-restart">Старт / Заново</button>
+        <button type="button" class="ctrl-btn" id="btn-pause">Пауза</button>
+      </div>
+
+      <label class="toggle-row">
+        <span>❄️ Новогодний снег</span>
+        <input type="checkbox" id="toggle-snow" checked>
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <label class="toggle-row">
+        <span>↻ Зациклить ролик</span>
+        <input type="checkbox" id="toggle-loop">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <div class="timeline-box">
+        <div class="timeline-meta">
+          <span id="scene-label">Сцена 1 • «ДО»</span>
+          <span id="time-readout">0.00 / 12.50 с</span>
+        </div>
+        <input type="range" class="timeline-slider" id="timeline-slider" min="0" max="12.5" step="0.01" value="0" aria-label="Таймлайн ролика">
+        <div class="scene-jumps">
+          <button type="button" class="jump-btn is-active" data-jump="0">1</button>
+          <button type="button" class="jump-btn" data-jump="2.5">2</button>
+          <button type="button" class="jump-btn" data-jump="3.3">3</button>
+          <button type="button" class="jump-btn" data-jump="7.0">4</button>
+          <button type="button" class="jump-btn" data-jump="9.8">5</button>
+        </div>
+      </div>
+
+      <p class="panel-hint">
+        <strong>Пробел</strong> — Старт / Заново<br>
+        <strong>P</strong> — Пауза / Продолжить<br>
+        Внутри рамки 9:16 нет кнопок — чистый кадр для записи в OBS.
+      </p>
+    </aside>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const DURATION = 12.5;
+      const STAGE_W = 1080;
+      const STAGE_H = 1920;
+
+      /* ----------------------------------------------------------------------
+         1. Responsive 9:16 Stage Scaling (Zero Scrollbars for OBS)
+         ---------------------------------------------------------------------- */
+      const slotEl = document.getElementById('stage-slot');
+      const stageEl = document.getElementById('stage');
+      const panelEl = document.getElementById('controls-panel');
+
+      function fitStage() {
+        const isStacked = window.innerWidth <= 900;
+        const pad = isStacked ? 24 : 40;
+        const gap = isStacked ? 14 : 32;
+        const panelRect = panelEl.getBoundingClientRect();
+
+        const availW = isStacked
+          ? window.innerWidth - pad
+          : window.innerWidth - panelRect.width - gap - pad;
+        const availH = isStacked
+          ? window.innerHeight - panelRect.height - gap - pad
+          : window.innerHeight - pad;
+
+        const scale = Math.max(0.15, Math.min(availW / STAGE_W, availH / STAGE_H));
+        slotEl.style.width = `${Math.floor(STAGE_W * scale)}px`;
+        slotEl.style.height = `${Math.floor(STAGE_H * scale)}px`;
+        stageEl.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(5)})`;
+      }
+
+      window.addEventListener('resize', fitStage, { passive: true });
+      fitStage();
+
+      /* ----------------------------------------------------------------------
+         2. Smooth Easing Helpers
+         ---------------------------------------------------------------------- */
+      function clamp01(v) {
+        return v < 0 ? 0 : v > 1 ? 1 : v;
+      }
+
+      function progress(t, start, end) {
+        return clamp01((t - start) / (end - start));
+      }
+
+      function lerp(a, b, p) {
+        return a + (b - a) * p;
+      }
+
+      function easeOutQuint(x) {
+        const inv = 1 - clamp01(x);
+        return 1 - inv * inv * inv * inv * inv;
+      }
+
+      function easeOutCubic(x) {
+        const inv = 1 - clamp01(x);
+        return 1 - inv * inv * inv;
+      }
+
+      function easeInOutCubic(x) {
+        const c = clamp01(x);
+        return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+      }
+
+      function easeOutBack(x) {
+        const c = clamp01(x);
+        const c1 = 1.3;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+      }
+
+      function applyBlurReveal(el, pIn, pOut = 0, shiftY = 46, maxBlur = 16) {
+        const eIn = easeOutQuint(pIn);
+        const eOut = easeInOutCubic(pOut);
+        const opacity = eIn * (1 - eOut);
+        const y = lerp(shiftY, 0, eIn) - lerp(0, 30, eOut);
+        const blur = lerp(maxBlur, 0, eIn) + lerp(0, 12, eOut);
+        el.style.opacity = opacity.toFixed(4);
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        el.style.filter = blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : 'none';
+      }
+
+      function setSceneVisibility(el, opacity) {
+        if (opacity <= 0.002) {
+          el.style.opacity = '0';
+          el.style.visibility = 'hidden';
+        } else {
+          el.style.visibility = 'visible';
+          el.style.opacity = opacity.toFixed(4);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         3. 60 FPS Snowfall Canvas (Pre-rendered Soft Sprite)
+         ---------------------------------------------------------------------- */
+      const snowCanvas = document.getElementById('snow-canvas');
+      const sCtx = snowCanvas.getContext('2d');
+      let snowEnabled = true;
+
+      const flakeSprite = document.createElement('canvas');
+      flakeSprite.width = 32;
+      flakeSprite.height = 32;
+      const fsCtx = flakeSprite.getContext('2d');
+      const fGrad = fsCtx.createRadialGradient(16, 16, 1, 16, 16, 15);
+      fGrad.addColorStop(0, 'rgba(244, 250, 255, 0.96)');
+      fGrad.addColorStop(0.42, 'rgba(186, 230, 253, 0.56)');
+      fGrad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+      fsCtx.fillStyle = fGrad;
+      fsCtx.fillRect(0, 0, 32, 32);
+
+      const FLAKES = Array.from({ length: 62 }, () => {
+        const far = Math.random() < 0.55;
+        return {
+          x: Math.random() * STAGE_W,
+          y: Math.random() * STAGE_H,
+          size: far ? 5 + Math.random() * 5 : 9 + Math.random() * 8,
+          vy: far ? 36 + Math.random() * 32 : 60 + Math.random() * 46,
+          vx: (Math.random() - 0.5) * 20,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.45 + Math.random() * 0.7,
+          amp: far ? 16 + Math.random() * 18 : 28 + Math.random() * 26,
+          alpha: far ? 0.24 + Math.random() * 0.26 : 0.42 + Math.random() * 0.34
+        };
+      });
+
+      function updateSnow(dt) {
+        if (!snowEnabled) return;
+        sCtx.clearRect(0, 0, STAGE_W, STAGE_H);
+        for (let i = 0; i < FLAKES.length; i += 1) {
+          const f = FLAKES[i];
+          f.phase += f.freq * dt;
+          f.y += f.vy * dt;
+          f.x += (f.vx + Math.sin(f.phase) * f.amp * 0.55) * dt;
+          if (f.y > STAGE_H + 20) {
+            f.y = -20;
+            f.x = Math.random() * STAGE_W;
+          }
+          if (f.x < -24) f.x = STAGE_W + 20;
+          if (f.x > STAGE_W + 24) f.x = -20;
+          sCtx.globalAlpha = f.alpha;
+          sCtx.drawImage(flakeSprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
+        }
+        sCtx.globalAlpha = 1;
+      }
+
+      /* ----------------------------------------------------------------------
+         4. Deterministic Icy Glass Shatter Shards (Scene 2: 2.50s – 3.35s)
+         ---------------------------------------------------------------------- */
+      const shatterCanvas = document.getElementById('shatter-canvas');
+      const shCtx = shatterCanvas.getContext('2d');
+
+      // Seeded deterministic PRNG so scrubbing/pausing renders identical glass shards
+      function makePrng(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      const rand = makePrng(20261202);
+      const SHARDS = Array.from({ length: 28 }, (_, i) => {
+        const band = i / 28;
+        const startX = 60 + rand() * (STAGE_W - 120);
+        const startY = band * STAGE_H + (rand() - 0.5) * 180;
+        const size = 46 + rand() * 96;
+        const pts = [
+          { x: -size * (0.4 + rand() * 0.4), y: -size * (0.3 + rand() * 0.4) },
+          { x: size * (0.4 + rand() * 0.4), y: -size * (0.2 + rand() * 0.4) },
+          { x: size * (0.1 + rand() * 0.4), y: size * (0.4 + rand() * 0.4) },
+          { x: -size * (0.2 + rand() * 0.3), y: size * (0.2 + rand() * 0.4) }
+        ];
+        return {
+          startX,
+          startY,
+          trigger: 0.04 + band * 0.52,
+          dx: (rand() - 0.5) * 420,
+          dy: 140 + rand() * 440,
+          rot: (rand() - 0.5) * 4.8,
+          pts,
+          isIce: rand() > 0.38
+        };
+      });
+
+      function renderShatter(t) {
+        shCtx.clearRect(0, 0, STAGE_W, STAGE_H);
+        if (t < 2.48 || t > 3.55) return;
+
+        const waveP = progress(t, 2.50, 3.38);
+
+        for (let i = 0; i < SHARDS.length; i += 1) {
+          const sh = SHARDS[i];
+          const localP = clamp01((waveP - sh.trigger) / 0.55);
+          if (localP <= 0 || localP >= 1) continue;
+
+          const e = easeOutCubic(localP);
+          const alpha = localP < 0.2 ? localP / 0.2 : 1 - (localP - 0.2) / 0.8;
+          const x = sh.startX + sh.dx * e;
+          const y = sh.startY + sh.dy * e;
+          const angle = sh.rot * e;
+          const sc = lerp(1.0, 0.42, e);
+
+          shCtx.save();
+          shCtx.translate(x, y);
+          shCtx.rotate(angle);
+          shCtx.scale(sc, sc);
+          shCtx.globalAlpha = Math.max(0, alpha * 0.88);
+
+          shCtx.beginPath();
+          shCtx.moveTo(sh.pts[0].x, sh.pts[0].y);
+          for (let j = 1; j < sh.pts.length; j += 1) {
+            shCtx.lineTo(sh.pts[j].x, sh.pts[j].y);
+          }
+          shCtx.closePath();
+
+          if (sh.isIce) {
+            shCtx.fillStyle = 'rgba(186, 230, 253, 0.38)';
+            shCtx.strokeStyle = 'rgba(240, 249, 255, 0.85)';
+          } else {
+            shCtx.fillStyle = 'rgba(230, 234, 240, 0.55)';
+            shCtx.strokeStyle = 'rgba(125, 211, 252, 0.72)';
+          }
+          shCtx.lineWidth = 2;
+          shCtx.fill();
+          shCtx.stroke();
+          shCtx.restore();
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. Scene Elements Reference
+         ---------------------------------------------------------------------- */
+      const els = {
+        orbIce: document.getElementById('orb-ice'),
+        orbIndigo: document.getElementById('orb-indigo'),
+        orbSilver: document.getElementById('orb-silver'),
+
+        beforeWorld: document.getElementById('before-world'),
+        beforeCaption: document.getElementById('before-caption'),
+        beforeApp: document.getElementById('before-app'),
+        bItem1: document.getElementById('b-item-1'),
+        bItem2: document.getElementById('b-item-2'),
+        bItem3: document.getElementById('b-item-3'),
+        frostBeam: document.getElementById('frost-beam'),
+
+        s3: document.getElementById('scene-3'),
+        s3Eyebrow: document.getElementById('s3-eyebrow'),
+        s3Title: document.getElementById('s3-title'),
+        s3Mockup: document.getElementById('s3-mockup'),
+        s3Sheen: document.getElementById('s3-sheen'),
+        s3Pill: document.getElementById('s3-pill'),
+
+        s4: document.getElementById('scene-4'),
+        s4Eyebrow: document.getElementById('s4-eyebrow'),
+        s4Title: document.getElementById('s4-title'),
+        s4Pc: document.getElementById('s4-pc'),
+        s4PhoneSub: document.getElementById('s4-phone-sub'),
+        s4PhoneMain: document.getElementById('s4-phone-main'),
+        s4Sheen: document.getElementById('s4-sheen'),
+        syncBridge: document.getElementById('sync-bridge'),
+        syncSpin: document.getElementById('sync-spin'),
+        s4Chips: document.getElementById('s4-chips'),
+
+        s5: document.getElementById('scene-5'),
+        s5Card: document.getElementById('s5-card'),
+        s5Brand: document.getElementById('s5-brand'),
+        s5Sub: document.getElementById('s5-sub'),
+        s5Url: document.getElementById('s5-url'),
+        s5Cta: document.getElementById('s5-cta'),
+        s5Sheen: document.getElementById('s5-sheen')
+      };
+
+      /* ----------------------------------------------------------------------
+         6. Deterministic 0.0s -> 12.5s Motion Renderer
+         ---------------------------------------------------------------------- */
+      function renderTimeline(t) {
+        // Continuous liquid orb drift in AFTER world
+        const drift = t * 0.44;
+        els.orbIce.style.transform = `translate3d(${(Math.sin(drift) * 90).toFixed(1)}px, ${(Math.cos(drift * 0.8) * 70).toFixed(1)}px, 0)`;
+        els.orbIndigo.style.transform = `translate3d(${(Math.cos(drift * 0.9) * -95).toFixed(1)}px, ${(Math.sin(drift * 0.7) * 85).toFixed(1)}px, 0)`;
+        els.orbSilver.style.transform = `translate3d(${(Math.sin(drift * 0.65) * 75).toFixed(1)}px, ${(Math.cos(drift * 0.75) * -75).toFixed(1)}px, 0)`;
+
+        /* ------------------------------------------------------------------
+           СЦЕНА 1 (0.0 – 2.5 сек) & СЦЕНА 2 (2.5 – 3.3 сек): «ДО» + Frost Wipe
+           ------------------------------------------------------------------ */
+        if (t < 3.35) {
+          els.beforeWorld.style.visibility = 'visible';
+
+          // Stiff, flat entrance of boring planner
+          const capP = easeOutCubic(progress(t, 0.05, 0.50));
+          els.beforeCaption.style.opacity = capP.toFixed(4);
+          els.beforeCaption.style.transform = `translate3d(0, ${lerp(20, 0, capP).toFixed(1)}px, 0)`;
+
+          const appP = easeOutCubic(progress(t, 0.20, 0.70));
+          els.beforeApp.style.opacity = appP.toFixed(4);
+          els.beforeApp.style.transform = `translate3d(0, ${lerp(26, 0, appP).toFixed(1)}px, 0)`;
+
+          els.bItem1.style.opacity = easeOutCubic(progress(t, 0.45, 0.78)).toFixed(4);
+          els.bItem2.style.opacity = easeOutCubic(progress(t, 0.75, 1.08)).toFixed(4);
+          els.bItem3.style.opacity = easeOutCubic(progress(t, 1.05, 1.38)).toFixed(4);
+
+          // Diagonal icy frost wipe + shatter across 2.50s → 3.25s
+          const wipeP = easeInOutCubic(progress(t, 2.50, 3.22));
+          if (wipeP <= 0.001) {
+            els.beforeWorld.style.clipPath = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+            els.beforeWorld.style.filter = 'none';
+            els.beforeWorld.style.opacity = '1';
+            els.beforeWorld.style.transform = 'scale(1)';
+          } else {
+            // Diagonal top-to-bottom frost reveal
+            const cutL = lerp(-24, 124, wipeP);
+            const cutR = lerp(-54, 104, wipeP);
+            els.beforeWorld.style.clipPath = `polygon(0% ${cutL.toFixed(2)}%, 100% ${cutR.toFixed(2)}%, 100% 100%, 0% 100%)`;
+            els.beforeWorld.style.filter = `blur(${(wipeP * 8).toFixed(2)}px)`;
+            els.beforeWorld.style.transform = `scale(${lerp(1, 0.96, wipeP).toFixed(4)})`;
+            els.beforeWorld.style.opacity = (1 - progress(t, 3.05, 3.26)).toFixed(4);
+          }
+
+          // Luminous frost beam riding the wipe edge
+          const beamP = progress(t, 2.48, 3.26);
+          if (beamP > 0 && beamP < 1) {
+            const beamY = lerp(-280, STAGE_H + 220, easeInOutCubic(beamP));
+            els.frostBeam.style.opacity = (Math.sin(beamP * Math.PI) * 0.96).toFixed(4);
+            els.frostBeam.style.transform = `translate3d(0, ${beamY.toFixed(1)}px, 0) rotate(-14deg)`;
+          } else {
+            els.frostBeam.style.opacity = '0';
+          }
+        } else {
+          els.beforeWorld.style.visibility = 'hidden';
+          els.beforeWorld.style.opacity = '0';
+          els.frostBeam.style.opacity = '0';
+        }
+
+        // Shatter glass shards on canvas
+        renderShatter(t);
+
+        /* ------------------------------------------------------------------
+           СЦЕНА 3 (3.3 – 7.0 сек): «ПОСЛЕ» — ПК Liquid Glass
+           ------------------------------------------------------------------ */
+        const s3In = easeOutCubic(progress(t, 3.05, 3.55));
+        const s3Out = easeInOutCubic(progress(t, 6.65, 7.12));
+        setSceneVisibility(els.s3, t > 2.95 && t < 7.20 ? s3In * (1 - s3Out) : 0);
+
+        if (t > 2.95 && t < 7.20) {
+          applyBlurReveal(els.s3Eyebrow, progress(t, 3.12, 3.68), progress(t, 6.65, 7.08), 32, 12);
+          applyBlurReveal(els.s3Title, progress(t, 3.22, 3.88), progress(t, 6.65, 7.08), 46, 16);
+
+          const mIn = easeOutQuint(progress(t, 3.18, 4.18));
+          const mGlide = easeInOutCubic(progress(t, 3.18, 7.02));
+          const mOut = easeInOutCubic(progress(t, 6.65, 7.12));
+
+          const y = lerp(190, 0, mIn) - lerp(0, 68, mOut);
+          const scale = lerp(0.80, 0.99, mIn) + lerp(0, 0.042, mGlide) - lerp(0, 0.05, mOut);
+          const rotX = lerp(20, 5, mIn) + lerp(0, -3, mGlide);
+          const rotY = lerp(-18, -7, mIn) + lerp(0, 15, mGlide);
+          const blur = lerp(12, 0, mIn);
+
+          els.s3Mockup.style.opacity = (easeOutCubic(progress(t, 3.18, 3.72)) * (1 - mOut)).toFixed(4);
+          els.s3Mockup.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+          els.s3Mockup.style.filter = blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : 'none';
+
+          const s3SheenP = progress(t, 3.85, 6.10);
+          els.s3Sheen.style.transform = `translate3d(${lerp(-180, 340, easeInOutCubic(s3SheenP)).toFixed(1)}%, 0, 0) rotate(22deg)`;
+
+          applyBlurReveal(els.s3Pill, progress(t, 3.70, 4.35), progress(t, 6.65, 7.08), 36, 10);
+        }
+
+        /* ------------------------------------------------------------------
+           СЦЕНА 4 (7.0 – 9.8 сек): «ПОСЛЕ» — Android + Синхронизация
+           ------------------------------------------------------------------ */
+        const s4In = easeOutCubic(progress(t, 6.92, 7.36));
+        const s4Out = easeInOutCubic(progress(t, 9.48, 9.92));
+        setSceneVisibility(els.s4, t > 6.86 && t < 10.0 ? s4In * (1 - s4Out) : 0);
+
+        if (t > 6.86 && t < 10.0) {
+          applyBlurReveal(els.s4Eyebrow, progress(t, 6.96, 7.46), progress(t, 9.48, 9.88), 30, 12);
+          applyBlurReveal(els.s4Title, progress(t, 7.06, 7.66), progress(t, 9.48, 9.88), 44, 16);
+
+          const glide = easeInOutCubic(progress(t, 7.0, 9.8));
+          const out = easeInOutCubic(progress(t, 9.48, 9.92));
+
+          // Mini Windows PC frame in top-left depth
+          const pcIn = easeOutQuint(progress(t, 7.02, 7.82));
+          els.s4Pc.style.opacity = (lerp(0, 0.86, pcIn) * (1 - out)).toFixed(4);
+          els.s4Pc.style.transform = `translate3d(${(lerp(-140, 0, pcIn) + lerp(0, 22, glide)).toFixed(1)}px, ${(lerp(-60, 0, pcIn) - lerp(0, 18, glide)).toFixed(1)}px, -80px) scale(${lerp(0.86, 0.96, pcIn).toFixed(4)}) rotateX(5deg) rotateY(${lerp(-12, 5, glide).toFixed(2)}deg)`;
+
+          // Secondary Android phone bottom-left
+          const subIn = easeOutQuint(progress(t, 7.22, 8.05));
+          els.s4PhoneSub.style.opacity = (lerp(0, 0.84, subIn) * (1 - out)).toFixed(4);
+          els.s4PhoneSub.style.transform = `translate3d(${(lerp(-120, 0, subIn) - lerp(0, 16, glide)).toFixed(1)}px, ${(lerp(130, 0, subIn) - lerp(0, 20, glide)).toFixed(1)}px, -20px) scale(0.95) rotateZ(-5deg) rotateY(10deg)`;
+
+          // Main vertical Android phone right-front (real 634x1280 ratio)
+          const phIn = easeOutQuint(progress(t, 7.06, 7.90));
+          els.s4PhoneMain.style.opacity = (easeOutCubic(progress(t, 7.06, 7.58)) * (1 - out)).toFixed(4);
+          els.s4PhoneMain.style.transform = `translate3d(${(lerp(150, 0, phIn) - lerp(0, 24, glide)).toFixed(1)}px, ${(lerp(160, 0, phIn) - lerp(0, 26, glide) - lerp(0, 52, out)).toFixed(1)}px, 60px) scale(${(lerp(0.84, 1.0, phIn) + lerp(0, 0.035, glide)).toFixed(4)}) rotateX(${lerp(10, 2, phIn).toFixed(2)}deg) rotateY(${lerp(12, -8, glide).toFixed(2)}deg)`;
+
+          const s4SheenP = progress(t, 7.55, 9.30);
+          els.s4Sheen.style.transform = `translate3d(${lerp(-180, 340, easeInOutCubic(s4SheenP)).toFixed(1)}%, 0, 0) rotate(22deg)`;
+
+          // Animated Sync Bridge Pill + Rotating Sync Arrows
+          const brIn = easeOutBack(progress(t, 7.36, 8.02));
+          els.syncBridge.style.opacity = (easeOutCubic(progress(t, 7.36, 7.80)) * (1 - out)).toFixed(4);
+          els.syncBridge.style.transform = `translate3d(0, ${(lerp(56, 0, clamp01(brIn)) - lerp(0, 14, glide)).toFixed(1)}px, 110px) scale(${lerp(0.84, 1.0, clamp01(brIn)).toFixed(4)})`;
+          els.syncSpin.style.transform = `rotate(${((t - 7.0) * 190).toFixed(1)}deg)`;
+
+          applyBlurReveal(els.s4Chips, progress(t, 7.48, 8.10), progress(t, 9.48, 9.88), 30, 10);
+        }
+
+        /* ------------------------------------------------------------------
+           СЦЕНА 5 (9.8 – 12.5 сек): Финал
+           ------------------------------------------------------------------ */
+        const s5In = easeOutCubic(progress(t, 9.72, 10.22));
+        setSceneVisibility(els.s5, t > 9.68 ? s5In : 0);
+
+        if (t > 9.68) {
+          const cardIn = easeOutQuint(progress(t, 9.76, 10.62));
+          const cardGlide = easeInOutCubic(progress(t, 9.76, 12.5));
+          const cardBlur = lerp(14, 0, cardIn);
+
+          els.s5Card.style.opacity = cardIn.toFixed(4);
+          els.s5Card.style.transform = `translate3d(0, ${(lerp(96, 0, cardIn) - lerp(0, 14, cardGlide)).toFixed(1)}px, 0) scale(${(lerp(0.86, 1.0, cardIn) + lerp(0, 0.025, cardGlide)).toFixed(4)}) rotateX(${lerp(10, 0, cardIn).toFixed(2)}deg)`;
+          els.s5Card.style.filter = cardBlur > 0.2 ? `blur(${cardBlur.toFixed(2)}px)` : 'none';
+
+          applyBlurReveal(els.s5Brand, progress(t, 9.96, 10.52), 0, 26, 10);
+          applyBlurReveal(els.s5Sub, progress(t, 10.10, 10.66), 0, 22, 8);
+          applyBlurReveal(els.s5Url, progress(t, 10.24, 10.80), 0, 22, 8);
+
+          const ctaIn = easeOutBack(progress(t, 10.42, 11.08));
+          const ctaPulse = 1 + Math.sin(Math.max(0, t - 11.08) * 3.8) * 0.025;
+          els.s5Cta.style.opacity = easeOutCubic(progress(t, 10.42, 10.94)).toFixed(4);
+          els.s5Cta.style.transform = `translate3d(0, ${lerp(28, 0, clamp01(ctaIn)).toFixed(1)}px, 0) scale(${(lerp(0.90, 1.0, clamp01(ctaIn)) * ctaPulse).toFixed(4)})`;
+
+          const s5SheenP = progress(t, 10.45, 12.15);
+          els.s5Sheen.style.transform = `translate3d(${lerp(-180, 340, easeInOutCubic(s5SheenP)).toFixed(1)}%, 0, 0) rotate(22deg)`;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         7. Playback Engine & External Controls
+         ---------------------------------------------------------------------- */
+      const btnRestart = document.getElementById('btn-restart');
+      const btnPause = document.getElementById('btn-pause');
+      const toggleSnow = document.getElementById('toggle-snow');
+      const toggleLoop = document.getElementById('toggle-loop');
+      const sliderEl = document.getElementById('timeline-slider');
+      const timeReadout = document.getElementById('time-readout');
+      const sceneLabel = document.getElementById('scene-label');
+      const jumpButtons = Array.from(document.querySelectorAll('[data-jump]'));
+
+      let currentTime = 0;
+      let isPlaying = true;
+      let isLooping = false;
+      let lastFrame = performance.now();
+
+      const SCENE_NAMES = [
+        { start: 0.0, label: 'Сцена 1 • «ДО»' },
+        { start: 2.5, label: 'Сцена 2 • Вспышка' },
+        { start: 3.3, label: 'Сцена 3 • «ПОСЛЕ» ПК' },
+        { start: 7.0, label: 'Сцена 4 • Android + Sync' },
+        { start: 9.8, label: 'Сцена 5 • Финал' }
+      ];
+
+      function updateControlUI() {
+        sliderEl.value = currentTime.toFixed(2);
+        timeReadout.textContent = `${currentTime.toFixed(2)} / ${DURATION.toFixed(2)} с`;
+        btnPause.textContent = isPlaying ? 'Пауза' : 'Продолжить';
+
+        let activeIdx = 0;
+        for (let i = SCENE_NAMES.length - 1; i >= 0; i -= 1) {
+          if (currentTime >= SCENE_NAMES[i].start) {
+            activeIdx = i;
+            break;
+          }
+        }
+        sceneLabel.textContent = SCENE_NAMES[activeIdx].label;
+        jumpButtons.forEach((btn, idx) => btn.classList.toggle('is-active', idx === activeIdx));
+      }
+
+      function restart() {
+        currentTime = 0;
+        isPlaying = true;
+        lastFrame = performance.now();
+        renderTimeline(currentTime);
+        updateControlUI();
+      }
+
+      function togglePause() {
+        if (!isPlaying && currentTime >= DURATION) {
+          restart();
+          return;
+        }
+        isPlaying = !isPlaying;
+        lastFrame = performance.now();
+        updateControlUI();
+      }
+
+      btnRestart.addEventListener('click', restart);
+      btnPause.addEventListener('click', togglePause);
+
+      toggleSnow.addEventListener('change', () => {
+        snowEnabled = toggleSnow.checked;
+        stageEl.classList.toggle('no-snow', !snowEnabled);
+        if (!snowEnabled) {
+          sCtx.clearRect(0, 0, STAGE_W, STAGE_H);
+        }
+      });
+
+      toggleLoop.addEventListener('change', () => {
+        isLooping = toggleLoop.checked;
+      });
+
+      sliderEl.addEventListener('input', () => {
+        currentTime = parseFloat(sliderEl.value) || 0;
+        renderTimeline(currentTime);
+        updateControlUI();
+      });
+
+      jumpButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTime = parseFloat(btn.getAttribute('data-jump')) || 0;
+          lastFrame = performance.now();
+          renderTimeline(currentTime);
+          updateControlUI();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          restart();
+        } else if (e.code === 'KeyP') {
+          e.preventDefault();
+          togglePause();
+        }
+      });
+
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min((now - lastFrame) / 1000, 0.05);
+        lastFrame = now;
+
+        updateSnow(dt);
+
+        if (isPlaying) {
+          currentTime += dt;
+          if (currentTime >= DURATION) {
+            if (isLooping) {
+              currentTime = currentTime % DURATION;
+            } else {
+              currentTime = DURATION;
+              isPlaying = false;
+            }
+          }
+          renderTimeline(currentTime);
+          updateControlUI();
+        }
+      }
+
+      renderTimeline(0);
+      updateControlUI();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

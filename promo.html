@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kairo v1.2 — 9:16 Motion Promo (1080×1920)</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================================================
+       Studio Viewport & 9:16 Stage Scaling (Zero Scrollbars for OBS)
+       ======================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020307;
+      color: #f4f7fd;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .studio {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 20px;
+    }
+
+    /* Wrapper sized dynamically in JS to match exact scaled 9:16 footprint */
+    .stage-slot {
+      position: relative;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Logical 1080x1920 (9:16) Vertical Stage — ZERO UI chrome inside */
+    .stage {
+      position: absolute;
+      width: 1080px;
+      height: 1920px;
+      left: 50%;
+      top: 50%;
+      transform-origin: center center;
+      overflow: hidden;
+      background: #05070e;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 36px 100px rgba(0, 0, 0, 0.85);
+      isolation: isolate;
+    }
+
+    /* ========================================================================
+       Background Liquid Orbs, Garland & Snow Canvas (Inside 9:16 Stage)
+       ======================================================================== */
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.14), transparent 58%), #05070e;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .bg-orb--ice {
+      width: 980px;
+      height: 980px;
+      top: -220px;
+      left: -180px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(14, 165, 233, 0.12) 45%, transparent 70%);
+    }
+
+    .bg-orb--indigo {
+      width: 1040px;
+      height: 1040px;
+      top: 460px;
+      right: -280px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.32) 0%, rgba(79, 70, 229, 0.10) 48%, transparent 70%);
+    }
+
+    .bg-orb--silver {
+      width: 920px;
+      height: 920px;
+      bottom: -240px;
+      left: 80px;
+      background: radial-gradient(circle, rgba(203, 213, 225, 0.24) 0%, rgba(148, 163, 184, 0.08) 46%, transparent 70%);
+    }
+
+    /* Subtle warm amber candlelight orb that blooms during Scene 3 (Focus) */
+    .bg-orb--candle {
+      width: 960px;
+      height: 960px;
+      top: 520px;
+      left: 60px;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.30) 0%, rgba(234, 88, 12, 0.10) 45%, transparent 70%);
+    }
+
+    /* Subtle diagonal light ray texture */
+    .stage-sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(224, 242, 254, 0.12), transparent 65%),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.04) 0%, transparent 40%, rgba(186, 230, 253, 0.035) 100%);
+    }
+
+    .stage-snow {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .stage.no-snow .stage-snow,
+    .stage.no-snow .stage-garland {
+      opacity: 0;
+    }
+
+    /* Minimalist Top Festive Garland (Inside 9:16 Stage) */
+    .stage-garland {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 82px;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 0.45s ease;
+    }
+
+    .g-bulb {
+      will-change: opacity;
+    }
+
+    .g-a { animation: gTwinkle 3.4s ease-in-out infinite alternate; }
+    .g-b { animation: gTwinkle 4.2s ease-in-out 0.8s infinite alternate; }
+    .g-c { animation: gTwinkle 3.8s ease-in-out 1.6s infinite alternate; }
+
+    @keyframes gTwinkle {
+      0% { opacity: 0.46; }
+      100% { opacity: 1; }
+    }
+
+    /* ========================================================================
+       Liquid Glass Primitives (Inside 9:16 Stage)
+       ======================================================================== */
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 18px 36px;
+      border-radius: 999px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(186, 230, 253, 0.12) 100%),
+        rgba(14, 21, 36, 0.62);
+      border: 1.5px solid rgba(214, 236, 255, 0.28);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+        0 20px 50px rgba(0, 0, 0, 0.48),
+        0 0 40px rgba(56, 189, 248, 0.16);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+    }
+
+    .glass-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03)),
+        rgba(15, 23, 42, 0.60);
+      border: 1.5px solid rgba(186, 230, 253, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 12px 32px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .glass-window {
+      position: relative;
+      padding: 18px 18px 20px;
+      border-radius: 36px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(186, 230, 253, 0.10) 100%),
+        rgba(14, 20, 34, 0.66);
+      border: 2px solid rgba(214, 236, 255, 0.24);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 40px 100px rgba(0, 0, 0, 0.65),
+        0 0 60px rgba(56, 189, 248, 0.14);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      overflow: hidden;
+    }
+
+    .glass-window img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .win-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px 10px;
+    }
+
+    .win-dots i {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      display: block;
+    }
+
+    .glass-phone {
+      position: relative;
+      padding: 15px;
+      border-radius: 54px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(186, 230, 253, 0.12) 100%),
+        rgba(12, 18, 32, 0.72);
+      border: 2px solid rgba(214, 236, 255, 0.28);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.46),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 44px 110px rgba(0, 0, 0, 0.72),
+        0 0 50px rgba(56, 189, 248, 0.16);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      overflow: hidden;
+    }
+
+    .glass-phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .phone-pill {
+      width: 82px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      margin: 2px auto 12px;
+    }
+
+    /* Moving diagonal specular reflection bar */
+    .sheen-sweep {
+      position: absolute;
+      inset: -40%;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: translate3d(-160%, 0, 0) rotate(22deg);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* ========================================================================
+       Scene Layers (1080x1920)
+       ======================================================================== */
+    .scene {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 64px;
+      perspective: 1800px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .scene-title {
+      margin: 0;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #ffffff 18%, rgba(212, 230, 252, 0.84) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      will-change: transform, opacity, filter;
+    }
+
+    .scene-sub {
+      margin: 0;
+      text-align: center;
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: rgba(226, 236, 252, 0.74);
+      max-width: 860px;
+      will-change: transform, opacity, filter;
+    }
+
+    /* --- Scene 1: Hook (0.0 – 2.5s) --- */
+    .s1-hook {
+      position: absolute;
+      width: 920px;
+      font-size: 104px;
+    }
+
+    .s1-reveal {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+      will-change: transform, opacity, filter;
+    }
+
+    .s1-badge {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 52px;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fbff;
+    }
+
+    .s1-badge-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .s1-tagline {
+      font-size: 36px;
+      font-weight: 500;
+      color: rgba(203, 224, 248, 0.78);
+      letter-spacing: -0.01em;
+    }
+
+    /* --- Scene 2: Windows PC (2.5 – 6.0s) --- */
+    .s2-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 54px;
+      perspective: 1800px;
+    }
+
+    .s2-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .s2-title {
+      font-size: 74px;
+      max-width: 940px;
+    }
+
+    .s2-mockup-wrap {
+      width: 960px;
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+    }
+
+    .s2-chips {
+      display: flex;
+      gap: 18px;
+      will-change: transform, opacity;
+    }
+
+    .mini-chip {
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-size: 27px;
+      font-weight: 600;
+      color: rgba(235, 244, 255, 0.90);
+      background: rgba(16, 24, 42, 0.64);
+      border: 1.5px solid rgba(196, 232, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* --- Scene 3: Focus & Gamification (6.0 – 9.0s) --- */
+    .s3-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 46px;
+      perspective: 1800px;
+    }
+
+    .s3-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .s3-title {
+      font-size: 70px;
+      max-width: 950px;
+    }
+
+    .s3-stage {
+      position: relative;
+      width: 960px;
+      height: 820px;
+      transform-style: preserve-3d;
+    }
+
+    .s3-card-back {
+      position: absolute;
+      width: 820px;
+      right: -10px;
+      top: 0;
+      z-index: 1;
+      will-change: transform, opacity;
+    }
+
+    .s3-card-front {
+      position: absolute;
+      width: 880px;
+      left: 0;
+      bottom: 10px;
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+
+    .s3-spark-badge {
+      padding: 16px 34px;
+      font-size: 30px;
+      font-weight: 700;
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.38);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 248, 220, 0.42),
+        0 18px 46px rgba(0, 0, 0, 0.5),
+        0 0 38px rgba(245, 158, 11, 0.22);
+      will-change: transform, opacity;
+    }
+
+    /* --- Scene 4: Ecosystem / Android Fan (9.0 – 11.5s) --- */
+    .s4-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      perspective: 1800px;
+    }
+
+    .s4-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .s4-title {
+      font-size: 72px;
+      max-width: 940px;
+    }
+
+    .s4-phones {
+      position: relative;
+      width: 960px;
+      height: 920px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .s4-phone {
+      position: absolute;
+      will-change: transform, opacity;
+    }
+
+    .s4-phone--left {
+      width: 340px;
+      z-index: 1;
+    }
+
+    .s4-phone--right {
+      width: 340px;
+      z-index: 1;
+    }
+
+    .s4-phone--center {
+      width: 416px;
+      z-index: 3;
+    }
+
+    .s4-platforms {
+      display: flex;
+      gap: 18px;
+      will-change: transform, opacity;
+    }
+
+    /* --- Scene 5: Finale Card (11.5 – 14.0s) --- */
+    .s5-card {
+      position: relative;
+      overflow: hidden;
+      width: 860px;
+      padding: 82px 68px;
+      border-radius: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 44%, rgba(186, 230, 253, 0.12) 100%),
+        rgba(12, 18, 34, 0.68);
+      border: 2px solid rgba(214, 236, 255, 0.30);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 48px 130px rgba(0, 0, 0, 0.72),
+        0 0 90px rgba(56, 189, 248, 0.20);
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      will-change: transform, opacity, filter;
+    }
+
+    .s5-icon-wrap {
+      width: 164px;
+      height: 164px;
+      padding: 18px;
+      border-radius: 44px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+        0 24px 60px rgba(0, 0, 0, 0.52),
+        0 0 46px rgba(56, 189, 248, 0.25);
+    }
+
+    .s5-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      display: block;
+    }
+
+    .s5-brand {
+      margin: 0;
+      font-size: 98px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 20%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .s5-desc {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 500;
+      color: rgba(226, 238, 255, 0.74);
+    }
+
+    .s5-url {
+      padding: 20px 44px;
+      border-radius: 999px;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1.5px solid rgba(125, 211, 252, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 0 36px rgba(56, 189, 248, 0.22);
+    }
+
+    .s5-cta {
+      margin: 8px 0 0;
+      font-size: 62px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 0 36px rgba(125, 211, 252, 0.45);
+      will-change: transform, opacity;
+    }
+
+    /* ========================================================================
+       External OBS Control Panel (Strictly OUTSIDE the 9:16 Stage)
+       ======================================================================== */
+    .controls-panel {
+      width: 310px;
+      flex: 0 0 auto;
+      padding: 22px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        rgba(14, 19, 32, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 60px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+    }
+
+    .panel-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f4f7fd;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.98);
+    }
+
+    .ctrl-btn--primary {
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.92), rgba(56, 189, 248, 0.88));
+      color: #04131e;
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .ctrl-btn--primary:hover {
+      background: linear-gradient(180deg, #bae6fd, #38bdf8);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+      color: rgba(236, 243, 255, 0.86);
+      cursor: pointer;
+    }
+
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: background-color 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.22s ease;
+    }
+
+    .toggle-row input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toggle-row input:checked + .switch {
+      background: #38bdf8;
+    }
+
+    .toggle-row input:checked + .switch::after {
+      transform: translateX(18px);
+    }
+
+    .timeline-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: rgba(226, 236, 252, 0.72);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-slider {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .scene-jumps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .jump-btn {
+      padding: 6px 0;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: rgba(226, 236, 252, 0.75);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .jump-btn:hover,
+    .jump-btn.is-active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(125, 211, 252, 0.48);
+      color: #ffffff;
+    }
+
+    .panel-hint {
+      margin: 0;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: rgba(210, 224, 245, 0.52);
+    }
+
+    @media (max-width: 900px) {
+      .studio {
+        flex-direction: column;
+        gap: 14px;
+        padding: 12px;
+      }
+
+      .controls-panel {
+        width: min(460px, 100%);
+        padding: 14px;
+        gap: 10px;
+      }
+
+      .panel-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio" id="studio">
+    <!-- Strictly 9:16 Vertical Stage (1080x1920 logical, scaled cleanly to fit window) -->
+    <div class="stage-slot" id="stage-slot">
+      <div class="stage" id="stage" aria-label="Промо-сцена Kairo v1.2 формата 9:16">
+        <!-- Ambient Liquid Background -->
+        <div class="stage-bg">
+          <div class="bg-orb bg-orb--ice" id="orb-ice"></div>
+          <div class="bg-orb bg-orb--indigo" id="orb-indigo"></div>
+          <div class="bg-orb bg-orb--silver" id="orb-silver"></div>
+          <div class="bg-orb bg-orb--candle" id="orb-candle"></div>
+        </div>
+        <div class="stage-sheen"></div>
+
+        <!-- 60 FPS Snowfall Canvas (Inside 9:16 Stage) -->
+        <canvas class="stage-snow" id="promo-snow" width="1080" height="1920"></canvas>
+
+        <!-- Minimalist Festive Garland along the top edge -->
+        <svg class="stage-garland" viewBox="0 0 1080 82" preserveAspectRatio="none" fill="none">
+          <defs>
+            <radialGradient id="pg-gold" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.96"/>
+              <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.40"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="pg-ice" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.96"/>
+              <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.42"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="pg-mint" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#d1fae5" stop-opacity="0.94"/>
+              <stop offset="45%" stop-color="#10b981" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M0 10 Q180 54 360 14 T720 14 T1080 10" stroke="rgba(224, 240, 255, 0.24)" stroke-width="2"/>
+          <g class="g-bulb g-a"><circle cx="90" cy="27" r="22" fill="url(#pg-gold)"/><circle cx="90" cy="27" r="4.8" fill="#fef3c7"/></g>
+          <g class="g-bulb g-b"><circle cx="220" cy="31" r="22" fill="url(#pg-ice)"/><circle cx="220" cy="31" r="4.8" fill="#e0f2fe"/></g>
+          <g class="g-bulb g-c"><circle cx="360" cy="14" r="20" fill="url(#pg-mint)"/><circle cx="360" cy="14" r="4.5" fill="#d1fae5"/></g>
+          <g class="g-bulb g-a"><circle cx="490" cy="31" r="22" fill="url(#pg-gold)"/><circle cx="490" cy="31" r="4.8" fill="#fef3c7"/></g>
+          <g class="g-bulb g-b"><circle cx="620" cy="27" r="22" fill="url(#pg-ice)"/><circle cx="620" cy="27" r="4.8" fill="#e0f2fe"/></g>
+          <g class="g-bulb g-c"><circle cx="720" cy="14" r="20" fill="url(#pg-mint)"/><circle cx="720" cy="14" r="4.5" fill="#d1fae5"/></g>
+          <g class="g-bulb g-a"><circle cx="855" cy="31" r="22" fill="url(#pg-gold)"/><circle cx="855" cy="31" r="4.8" fill="#fef3c7"/></g>
+          <g class="g-bulb g-b"><circle cx="990" cy="26" r="22" fill="url(#pg-ice)"/><circle cx="990" cy="26" r="4.8" fill="#e0f2fe"/></g>
+        </svg>
+
+        <!-- Сцена 1 (0.0 – 2.5 сек): Хук -->
+        <section class="scene" id="scene-1">
+          <h1 class="scene-title s1-hook" id="s1-hook">
+            Устал от скучных планеров?
+          </h1>
+
+          <div class="s1-reveal" id="s1-reveal">
+            <div class="glass-pill s1-badge">
+              <img src="assets/icon.png" alt="" class="s1-badge-icon" width="60" height="60">
+              <span>❄️ Kairo v1.2 — Liquid Glass</span>
+              <span class="sheen-sweep" id="s1-sheen"></span>
+            </div>
+            <div class="s1-tagline">Ежедневник, привычки и фокус нового уровня</div>
+          </div>
+        </section>
+
+        <!-- Сцена 2 (2.5 – 6.0 сек): Интерфейс ПК -->
+        <section class="scene" id="scene-2">
+          <div class="s2-wrap">
+            <div class="s2-head">
+              <span class="glass-eyebrow" id="s2-eyebrow">Интерфейс ПК • Windows</span>
+              <h2 class="scene-title s2-title" id="s2-title">8 тем, новогодний режим и 60 FPS</h2>
+            </div>
+
+            <div class="s2-mockup-wrap" id="s2-mockup">
+              <div class="glass-window">
+                <div class="win-dots"><i></i><i></i><i></i></div>
+                <img src="screenshots/Kairo_bYtkEAP3P7.jpg" width="1920" height="1078" alt="Kairo v1.2 Windows — календарь" loading="eager">
+                <span class="sheen-sweep" id="s2-sheen"></span>
+              </div>
+            </div>
+
+            <div class="s2-chips" id="s2-chips">
+              <span class="mini-chip">5 стилей карточек</span>
+              <span class="mini-chip">Цели и «Отсчёт»</span>
+              <span class="mini-chip">Масштаб сетки</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Сцена 3 (6.0 – 9.0 сек): Фокус и геймификация -->
+        <section class="scene" id="scene-3">
+          <div class="s3-wrap">
+            <div class="s3-head">
+              <span class="glass-eyebrow" id="s3-eyebrow">Фокус и геймификация</span>
+              <h2 class="scene-title s3-title" id="s3-title">18 тающих свечей, искры фокуса и ранги</h2>
+            </div>
+
+            <div class="s3-stage">
+              <div class="s3-card-back" id="s3-back">
+                <div class="glass-window">
+                  <div class="win-dots"><i></i><i></i><i></i></div>
+                  <img src="screenshots/Kairo_aiuXNg7R9N.jpg" width="1920" height="1078" alt="Kairo v1.2 — коллекция из 18 свечей" loading="eager">
+                </div>
+              </div>
+
+              <div class="s3-card-front" id="s3-front">
+                <div class="glass-window">
+                  <div class="win-dots"><i></i><i></i><i></i></div>
+                  <img src="screenshots/Kairo_Ep5CTjHOsd.jpg" width="1920" height="1078" alt="Kairo v1.2 — фокус со свечой" loading="eager">
+                  <span class="sheen-sweep" id="s3-sheen"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-pill s3-spark-badge" id="s3-badge">
+              ✦ Искры фокуса • 12 рангов • Level Up
+            </div>
+          </div>
+        </section>
+
+        <!-- Сцена 4 (9.0 – 11.5 сек): Экосистема -->
+        <section class="scene" id="scene-4">
+          <div class="s4-wrap">
+            <div class="s4-head">
+              <span class="glass-eyebrow" id="s4-eyebrow">Единая экосистема</span>
+              <h2 class="scene-title s4-title" id="s4-title">Windows + Android + Web. Бесплатно</h2>
+            </div>
+
+            <div class="s4-phones">
+              <div class="s4-phone s4-phone--left" id="s4-left">
+                <div class="glass-phone">
+                  <div class="phone-pill"></div>
+                  <img src="screenshots/photo_2026-12-02_00-28-36.jpg" width="628" height="1280" alt="Kairo Android — Фокус" loading="eager">
+                </div>
+              </div>
+
+              <div class="s4-phone s4-phone--right" id="s4-right">
+                <div class="glass-phone">
+                  <div class="phone-pill"></div>
+                  <img src="screenshots/photo_2026-12-02_00-28-35%20(3).jpg" width="627" height="1280" alt="Kairo Android — Привычки" loading="eager">
+                </div>
+              </div>
+
+              <div class="s4-phone s4-phone--center" id="s4-center">
+                <div class="glass-phone">
+                  <div class="phone-pill"></div>
+                  <img src="screenshots/photo_2026-12-02_00-28-35.jpg" width="628" height="1280" alt="Kairo Android — Календарь" loading="eager">
+                  <span class="sheen-sweep" id="s4-sheen"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="s4-platforms" id="s4-platforms">
+              <span class="mini-chip">Виджеты Liquid Glass</span>
+              <span class="mini-chip">Облачный обмен</span>
+              <span class="mini-chip">Без рекламы</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Сцена 5 (11.5 – 14.0 сек): Финал -->
+        <section class="scene" id="scene-5">
+          <div class="s5-card" id="s5-card">
+            <div class="s5-icon-wrap" id="s5-icon">
+              <img src="assets/icon.png" alt="Kairo" width="128" height="128">
+            </div>
+            <h2 class="s5-brand" id="s5-brand">Kairo 1.2</h2>
+            <p class="s5-desc" id="s5-desc">Задачи • Календарь • Фокус</p>
+            <div class="s5-url" id="s5-url">kairo-planner.netlify.app</div>
+            <p class="s5-cta" id="s5-cta">Ссылка в профиле</p>
+            <span class="sheen-sweep" id="s5-sheen"></span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- External Control Panel (strictly OUTSIDE the 9:16 stage for clean OBS capture) -->
+    <aside class="controls-panel" id="controls-panel" aria-label="Панель управления промо-роликом">
+      <div class="panel-head">
+        <h2 class="panel-title">Kairo 1.2 Promo</h2>
+        <span class="panel-badge">9:16 • 1080×1920</span>
+      </div>
+
+      <div class="panel-row">
+        <button type="button" class="ctrl-btn ctrl-btn--primary" id="btn-restart">Старт / Заново</button>
+        <button type="button" class="ctrl-btn" id="btn-pause">Пауза</button>
+      </div>
+
+      <label class="toggle-row">
+        <span>❄️ Новогодний снег</span>
+        <input type="checkbox" id="toggle-snow" checked>
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <label class="toggle-row">
+        <span>↻ Зациклить ролик</span>
+        <input type="checkbox" id="toggle-loop">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <div class="timeline-box">
+        <div class="timeline-meta">
+          <span id="scene-label">Сцена 1 • Хук</span>
+          <span id="time-readout">0.00 / 14.00 с</span>
+        </div>
+        <input type="range" class="timeline-slider" id="timeline-slider" min="0" max="14" step="0.01" value="0" aria-label="Таймлайн ролика">
+        <div class="scene-jumps">
+          <button type="button" class="jump-btn is-active" data-jump="0">1</button>
+          <button type="button" class="jump-btn" data-jump="2.5">2</button>
+          <button type="button" class="jump-btn" data-jump="6.0">3</button>
+          <button type="button" class="jump-btn" data-jump="9.0">4</button>
+          <button type="button" class="jump-btn" data-jump="11.5">5</button>
+        </div>
+      </div>
+
+      <p class="panel-hint">
+        <strong>Пробел</strong> — Старт / Заново<br>
+        <strong>P</strong> — Пауза / Продолжить<br>
+        Внутри рамки 9:16 нет кнопок — удобно захватывать в OBS.
+      </p>
+    </aside>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const DURATION = 14.0;
+      const STAGE_W = 1080;
+      const STAGE_H = 1920;
+
+      /* ----------------------------------------------------------------------
+         1. Responsive 9:16 Stage Scaling (Always fits viewport without scroll)
+         ---------------------------------------------------------------------- */
+      const studioEl = document.getElementById('studio');
+      const slotEl = document.getElementById('stage-slot');
+      const stageEl = document.getElementById('stage');
+      const panelEl = document.getElementById('controls-panel');
+
+      function fitStage() {
+        const isStacked = window.innerWidth <= 900;
+        const pad = isStacked ? 24 : 40;
+        const gap = isStacked ? 14 : 32;
+        const panelRect = panelEl.getBoundingClientRect();
+
+        const availW = isStacked
+          ? window.innerWidth - pad
+          : window.innerWidth - panelRect.width - gap - pad;
+        const availH = isStacked
+          ? window.innerHeight - panelRect.height - gap - pad
+          : window.innerHeight - pad;
+
+        const scale = Math.max(0.15, Math.min(availW / STAGE_W, availH / STAGE_H));
+        const scaledW = Math.floor(STAGE_W * scale);
+        const scaledH = Math.floor(STAGE_H * scale);
+
+        slotEl.style.width = `${scaledW}px`;
+        slotEl.style.height = `${scaledH}px`;
+        stageEl.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(5)})`;
+      }
+
+      window.addEventListener('resize', fitStage, { passive: true });
+      fitStage();
+
+      /* ----------------------------------------------------------------------
+         2. Apple-Style Easing & Interpolation Helpers
+         ---------------------------------------------------------------------- */
+      function clamp01(v) {
+        return v < 0 ? 0 : v > 1 ? 1 : v;
+      }
+
+      function progress(t, start, end) {
+        return clamp01((t - start) / (end - start));
+      }
+
+      function lerp(a, b, p) {
+        return a + (b - a) * p;
+      }
+
+      // Smooth cubic-bezier approximation (Apple ease-out expo/quint feel)
+      function easeOutQuint(x) {
+        const inv = 1 - clamp01(x);
+        return 1 - inv * inv * inv * inv * inv;
+      }
+
+      function easeOutCubic(x) {
+        const inv = 1 - clamp01(x);
+        return 1 - inv * inv * inv;
+      }
+
+      function easeInOutCubic(x) {
+        const c = clamp01(x);
+        return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+      }
+
+      function easeOutBack(x) {
+        const c = clamp01(x);
+        const c1 = 1.25;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+      }
+
+      // Helper for blur-to-sharp + slight upward slide typography
+      function applyBlurReveal(el, pIn, pOut = 0, shiftY = 48, maxBlur = 16) {
+        const eIn = easeOutQuint(pIn);
+        const eOut = easeInOutCubic(pOut);
+        const opacity = eIn * (1 - eOut);
+        const y = lerp(shiftY, 0, eIn) - lerp(0, 32, eOut);
+        const blur = lerp(maxBlur, 0, eIn) + lerp(0, 12, eOut);
+        el.style.opacity = opacity.toFixed(4);
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        el.style.filter = blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : 'none';
+      }
+
+      function setSceneVisibility(el, opacity) {
+        if (opacity <= 0.002) {
+          el.style.opacity = '0';
+          el.style.visibility = 'hidden';
+        } else {
+          el.style.visibility = 'visible';
+          el.style.opacity = opacity.toFixed(4);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         3. 60 FPS Canvas Snowfall (Pre-rendered Soft Flake Sprite)
+         ---------------------------------------------------------------------- */
+      const snowCanvas = document.getElementById('promo-snow');
+      const sCtx = snowCanvas.getContext('2d');
+      let snowEnabled = true;
+
+      const flakeSprite = document.createElement('canvas');
+      flakeSprite.width = 32;
+      flakeSprite.height = 32;
+      const fsCtx = flakeSprite.getContext('2d');
+      const fGrad = fsCtx.createRadialGradient(16, 16, 1, 16, 16, 15);
+      fGrad.addColorStop(0, 'rgba(244, 250, 255, 0.96)');
+      fGrad.addColorStop(0.42, 'rgba(186, 230, 253, 0.56)');
+      fGrad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+      fsCtx.fillStyle = fGrad;
+      fsCtx.fillRect(0, 0, 32, 32);
+
+      const FLAKES = Array.from({ length: 64 }, () => {
+        const far = Math.random() < 0.55;
+        return {
+          x: Math.random() * STAGE_W,
+          y: Math.random() * STAGE_H,
+          size: far ? 5 + Math.random() * 5 : 9 + Math.random() * 9,
+          vy: far ? 36 + Math.random() * 34 : 62 + Math.random() * 48,
+          vx: (Math.random() - 0.5) * 22,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.5 + Math.random() * 0.7,
+          amp: far ? 18 + Math.random() * 18 : 30 + Math.random() * 28,
+          alpha: far ? 0.24 + Math.random() * 0.28 : 0.42 + Math.random() * 0.36
+        };
+      });
+
+      function updateSnow(dt) {
+        if (!snowEnabled) return;
+        sCtx.clearRect(0, 0, STAGE_W, STAGE_H);
+        for (let i = 0; i < FLAKES.length; i += 1) {
+          const f = FLAKES[i];
+          f.phase += f.freq * dt;
+          f.y += f.vy * dt;
+          f.x += (f.vx + Math.sin(f.phase) * f.amp * 0.6) * dt;
+          if (f.y > STAGE_H + 20) {
+            f.y = -20;
+            f.x = Math.random() * STAGE_W;
+          }
+          if (f.x < -24) f.x = STAGE_W + 20;
+          if (f.x > STAGE_W + 24) f.x = -20;
+          sCtx.globalAlpha = f.alpha;
+          sCtx.drawImage(flakeSprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
+        }
+        sCtx.globalAlpha = 1;
+      }
+
+      /* ----------------------------------------------------------------------
+         4. Scene Elements Reference
+         ---------------------------------------------------------------------- */
+      const els = {
+        orbIce: document.getElementById('orb-ice'),
+        orbIndigo: document.getElementById('orb-indigo'),
+        orbSilver: document.getElementById('orb-silver'),
+        orbCandle: document.getElementById('orb-candle'),
+
+        s1: document.getElementById('scene-1'),
+        s1Hook: document.getElementById('s1-hook'),
+        s1Reveal: document.getElementById('s1-reveal'),
+        s1Sheen: document.getElementById('s1-sheen'),
+
+        s2: document.getElementById('scene-2'),
+        s2Eyebrow: document.getElementById('s2-eyebrow'),
+        s2Title: document.getElementById('s2-title'),
+        s2Mockup: document.getElementById('s2-mockup'),
+        s2Sheen: document.getElementById('s2-sheen'),
+        s2Chips: document.getElementById('s2-chips'),
+
+        s3: document.getElementById('scene-3'),
+        s3Eyebrow: document.getElementById('s3-eyebrow'),
+        s3Title: document.getElementById('s3-title'),
+        s3Back: document.getElementById('s3-back'),
+        s3Front: document.getElementById('s3-front'),
+        s3Sheen: document.getElementById('s3-sheen'),
+        s3Badge: document.getElementById('s3-badge'),
+
+        s4: document.getElementById('scene-4'),
+        s4Eyebrow: document.getElementById('s4-eyebrow'),
+        s4Title: document.getElementById('s4-title'),
+        s4Left: document.getElementById('s4-left'),
+        s4Right: document.getElementById('s4-right'),
+        s4Center: document.getElementById('s4-center'),
+        s4Sheen: document.getElementById('s4-sheen'),
+        s4Platforms: document.getElementById('s4-platforms'),
+
+        s5: document.getElementById('scene-5'),
+        s5Card: document.getElementById('s5-card'),
+        s5Icon: document.getElementById('s5-icon'),
+        s5Brand: document.getElementById('s5-brand'),
+        s5Desc: document.getElementById('s5-desc'),
+        s5Url: document.getElementById('s5-url'),
+        s5Cta: document.getElementById('s5-cta'),
+        s5Sheen: document.getElementById('s5-sheen')
+      };
+
+      /* ----------------------------------------------------------------------
+         5. Deterministic 0.0s -> 14.0s Motion Renderer
+         ---------------------------------------------------------------------- */
+      function renderTimeline(t) {
+        // Continuous liquid orb drift across entire 14s reel
+        const drift = t * 0.42;
+        els.orbIce.style.transform = `translate3d(${(Math.sin(drift) * 90).toFixed(1)}px, ${(Math.cos(drift * 0.8) * 70).toFixed(1)}px, 0) scale(${(1 + Math.sin(drift * 0.7) * 0.08).toFixed(4)})`;
+        els.orbIndigo.style.transform = `translate3d(${(Math.cos(drift * 0.9) * -100).toFixed(1)}px, ${(Math.sin(drift * 0.7) * 90).toFixed(1)}px, 0) scale(${(1 + Math.cos(drift * 0.6) * 0.09).toFixed(4)})`;
+        els.orbSilver.style.transform = `translate3d(${(Math.sin(drift * 0.65) * 80).toFixed(1)}px, ${(Math.cos(drift * 0.75) * -80).toFixed(1)}px, 0)`;
+
+        // Subtle warm candlelight glow blooms specifically during Scene 3 (6.0–9.0s)
+        const candleIn = easeInOutCubic(progress(t, 5.7, 6.7));
+        const candleOut = easeInOutCubic(progress(t, 8.6, 9.5));
+        els.orbCandle.style.opacity = (candleIn * (1 - candleOut)).toFixed(4);
+        els.orbCandle.style.transform = `translate3d(0, ${(Math.sin(t * 1.4) * 26).toFixed(1)}px, 0) scale(${(0.95 + candleIn * 0.12).toFixed(4)})`;
+
+        /* ------------------------------------------------------------------
+           СЦЕНА 1 (0.0 – 2.5 сек): Хук
+           ------------------------------------------------------------------ */
+        const s1Out = easeInOutCubic(progress(t, 2.22, 2.62));
+        setSceneVisibility(els.s1, t < 2.7 ? 1 - s1Out : 0);
+
+        if (t < 2.75) {
+          // 0.00–1.25s: «Устал от скучных планеров?»
+          const hookIn = progress(t, 0.04, 0.72);
+          const hookOut = progress(t, 1.08, 1.48);
+          applyBlurReveal(els.s1Hook, hookIn, hookOut, 54, 18);
+
+          // 1.25–2.50s: «❄️ Kairo v1.2 — Liquid Glass»
+          const revIn = progress(t, 1.24, 1.88);
+          const revE = easeOutBack(revIn);
+          const revOp = easeOutCubic(revIn) * (1 - s1Out);
+          const revBlur = lerp(18, 0, easeOutQuint(revIn)) + lerp(0, 12, s1Out);
+          const revScale = lerp(0.86, 1.0, revE) * lerp(1.0, 1.06, s1Out);
+          els.s1Reveal.style.opacity = revOp.toFixed(4);
+          els.s1Reveal.style.transform = `translate3d(0, ${lerp(42, 0, easeOutQuint(revIn)).toFixed(1)}px, 0) scale(${revScale.toFixed(4)})`;
+          els.s1Reveal.style.filter = revBlur > 0.2 ? `blur(${revBlur.toFixed(2)}px)` : 'none';
+
+          const sheenP = progress(t, 1.55, 2.35);
+          els.s1Sheen.style.transform = `translate3d(${lerp(-180, 320, easeInOutCubic(sheenP)).toFixed(1)}%, 0, 0) rotate(22deg)`;
+        }
+
+        /* ------------------------------------------------------------------
+           СЦЕНА 2 (2.5 – 6.0 сек): Интерфейс ПК (Windows)
+           ------------------------------------------------------------------ */
+        const s2In = easeOutCubic(progress(t, 2.42, 2.85));
+        const s2Out = easeInOutCubic(progress(t, 5.65, 6.12));
+        setSceneVisibility(els.s2, t > 2.35 && t < 6.2 ? s2In * (1 - s2Out) : 0);
+
+        if (t > 2.35 && t < 6.2) {
+          applyBlurReveal(els.s2Eyebrow, progress(t, 2.48, 3.05), progress(t, 5.65, 6.08), 32, 12);
+          applyBlurReveal(els.s2Title, progress(t, 2.58, 3.25), progress(t, 5.65, 6.08), 46, 16);
+
+          // Dramatic fly-in + smooth 3D camera pan across full 16:9 Windows screenshot
+          const mIn = easeOutQuint(progress(t, 2.55, 3.55));
+          const mGlide = easeInOutCubic(progress(t, 2.55, 6.05));
+          const mOut = easeInOutCubic(progress(t, 5.65, 6.12));
+
+          const y = lerp(190, 0, mIn) - lerp(0, 70, mOut);
+          const scale = lerp(0.80, 0.99, mIn) + lerp(0, 0.045, mGlide) - lerp(0, 0.05, mOut);
+          const rotX = lerp(22, 6, mIn) + lerp(0, -4, mGlide);
+          const rotY = lerp(-20, -7, mIn) + lerp(0, 15, mGlide);
+          const blur = lerp(10, 0, mIn);
+
+          els.s2Mockup.style.opacity = (easeOutCubic(progress(t, 2.55, 3.15)) * (1 - mOut)).toFixed(4);
+          els.s2Mockup.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+          els.s2Mockup.style.filter = blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : 'none';
+
+          const s2SheenP = progress(t, 3.2, 5.3);
+          els.s2Sheen.style.transform = `translate3d(${lerp(-180, 340, easeInOutCubic(s2SheenP)).toFixed(1)}%, 0, 0) rotate(22deg)`;
+
+          applyBlurReveal(els.s2Chips, progress(t, 3.10, 3.85), progress(t, 5.65, 6.08), 34, 10);
+        }
+
+        /* ------------------------------------------------------------------
+           СЦЕНА 3 (6.0 – 9.0 сек): Фокус и геймификация
+           ------------------------------------------------------------------ */
+        const s3In = easeOutCubic(progress(t, 5.92, 6.35));
+        const s3Out = easeInOutCubic(progress(t, 8.68, 9.12));
+        setSceneVisibility(els.s3, t > 5.85 && t < 9.2 ? s3In * (1 - s3Out) : 0);
+
+        if (t > 5.85 && t < 9.2) {
+          applyBlurReveal(els.s3Eyebrow, progress(t, 5.98, 6.50), progress(t, 8.68, 9.08), 30, 12);
+          applyBlurReveal(els.s3Title, progress(t, 6.08, 6.72), progress(t, 8.68, 9.08), 44, 16);
+
+          const cGlide = easeInOutCubic(progress(t, 6.0, 9.0));
+          const cOut = easeInOutCubic(progress(t, 8.68, 9.12));
+
+          // Back card (18 Candles Collection)
+          const bIn = easeOutQuint(progress(t, 6.18, 7.10));
+          const bX = lerp(120, 26, bIn) - lerp(0, 36, cGlide);
+          const bY = lerp(-80, -8, bIn) - lerp(0, 26, cGlide);
+          const bRotY = lerp(14, -7, cGlide);
+          els.s3Back.style.opacity = (lerp(0, 0.88, bIn) * (1 - cOut)).toFixed(4);
+          els.s3Back.style.transform = `translate3d(${bX.toFixed(1)}px, ${bY.toFixed(1)}px, -80px) scale(${lerp(0.86, 0.94, bIn).toFixed(4)}) rotateX(5deg) rotateY(${bRotY.toFixed(2)}deg)`;
+
+          // Front card (Focus Candle Timer)
+          const fIn = easeOutQuint(progress(t, 6.05, 6.95));
+          const fX = lerp(-110, -14, fIn) + lerp(0, 30, cGlide);
+          const fY = lerp(140, 18, fIn) - lerp(0, 24, cGlide) - lerp(0, 50, cOut);
+          const fScale = lerp(0.84, 0.98, fIn) + lerp(0, 0.04, cGlide);
+          const fRotY = lerp(-14, 9, cGlide);
+          els.s3Front.style.opacity = (easeOutCubic(progress(t, 6.05, 6.60)) * (1 - cOut)).toFixed(4);
+          els.s3Front.style.transform = `translate3d(${fX.toFixed(1)}px, ${fY.toFixed(1)}px, 40px) scale(${fScale.toFixed(4)}) rotateX(${lerp(12, 3, fIn).toFixed(2)}deg) rotateY(${fRotY.toFixed(2)}deg)`;
+
+          const s3SheenP = progress(t, 6.65, 8.45);
+          els.s3Sheen.style.transform = `translate3d(${lerp(-180, 340, easeInOutCubic(s3SheenP)).toFixed(1)}%, 0, 0) rotate(22deg)`;
+
+          applyBlurReveal(els.s3Badge, progress(t, 6.55, 7.25), progress(t, 8.68, 9.08), 32, 10);
+        }
+
+        /* ------------------------------------------------------------------
+           СЦЕНА 4 (9.0 – 11.5 сек): Экосистема (3 вертикальных Android)
+           ------------------------------------------------------------------ */
+        const s4In = easeOutCubic(progress(t, 8.92, 9.32));
+        const s4Out = easeInOutCubic(progress(t, 11.18, 11.62));
+        setSceneVisibility(els.s4, t > 8.85 && t < 11.7 ? s4In * (1 - s4Out) : 0);
+
+        if (t > 8.85 && t < 11.7) {
+          applyBlurReveal(els.s4Eyebrow, progress(t, 8.98, 9.48), progress(t, 11.18, 11.58), 28, 12);
+          applyBlurReveal(els.s4Title, progress(t, 9.06, 9.65), progress(t, 11.18, 11.58), 42, 16);
+
+          const pGlide = easeInOutCubic(progress(t, 9.0, 11.5));
+          const pOut = easeInOutCubic(progress(t, 11.18, 11.62));
+
+          // Center hero Android phone (real ~628x1280 ratio)
+          const cIn = easeOutQuint(progress(t, 9.02, 9.85));
+          const cY = lerp(220, 0, cIn) - lerp(0, 24, pGlide) - lerp(0, 70, pOut);
+          const cScale = lerp(0.84, 1.0, cIn) + lerp(0, 0.04, pGlide);
+          const cRotY = lerp(-8, 7, pGlide);
+          els.s4Center.style.opacity = (easeOutCubic(progress(t, 9.02, 9.52)) * (1 - pOut)).toFixed(4);
+          els.s4Center.style.transform = `translate3d(0, ${cY.toFixed(1)}px, 60px) scale(${cScale.toFixed(4)}) rotateX(${lerp(12, 2, cIn).toFixed(2)}deg) rotateY(${cRotY.toFixed(2)}deg)`;
+
+          // Left Android phone fanning smoothly outward
+          const sideIn = easeOutQuint(progress(t, 9.20, 10.10));
+          const lX = lerp(-60, -295, sideIn) - lerp(0, 22, pGlide);
+          const lY = lerp(160, 46, sideIn) - lerp(0, 16, pGlide) - lerp(0, 50, pOut);
+          els.s4Left.style.opacity = (lerp(0, 0.90, sideIn) * (1 - pOut)).toFixed(4);
+          els.s4Left.style.transform = `translate3d(${lX.toFixed(1)}px, ${lY.toFixed(1)}px, -40px) scale(0.92) rotateZ(${lerp(-2, -8, sideIn).toFixed(2)}deg) rotateY(${lerp(6, 16, sideIn).toFixed(2)}deg)`;
+
+          // Right Android phone fanning smoothly outward
+          const rX = lerp(60, 295, sideIn) + lerp(0, 22, pGlide);
+          const rY = lerp(160, 46, sideIn) - lerp(0, 16, pGlide) - lerp(0, 50, pOut);
+          els.s4Right.style.opacity = (lerp(0, 0.90, sideIn) * (1 - pOut)).toFixed(4);
+          els.s4Right.style.transform = `translate3d(${rX.toFixed(1)}px, ${rY.toFixed(1)}px, -40px) scale(0.92) rotateZ(${lerp(2, 8, sideIn).toFixed(2)}deg) rotateY(${lerp(-6, -16, sideIn).toFixed(2)}deg)`;
+
+          const s4SheenP = progress(t, 9.45, 11.05);
+          els.s4Sheen.style.transform = `translate3d(${lerp(-180, 340, easeInOutCubic(s4SheenP)).toFixed(1)}%, 0, 0) rotate(22deg)`;
+
+          applyBlurReveal(els.s4Platforms, progress(t, 9.42, 10.05), progress(t, 11.18, 11.58), 30, 10);
+        }
+
+        /* ------------------------------------------------------------------
+           СЦЕНА 5 (11.5 – 14.0 сек): Финал
+           ------------------------------------------------------------------ */
+        const s5In = easeOutCubic(progress(t, 11.42, 11.95));
+        setSceneVisibility(els.s5, t > 11.38 ? s5In : 0);
+
+        if (t > 11.38) {
+          const cardIn = easeOutQuint(progress(t, 11.45, 12.35));
+          const cardGlide = easeInOutCubic(progress(t, 11.45, 14.0));
+          const cardScale = lerp(0.86, 1.0, cardIn) + lerp(0, 0.025, cardGlide);
+          const cardY = lerp(90, 0, cardIn) - lerp(0, 12, cardGlide);
+          const cardBlur = lerp(14, 0, cardIn);
+
+          els.s5Card.style.opacity = cardIn.toFixed(4);
+          els.s5Card.style.transform = `translate3d(0, ${cardY.toFixed(1)}px, 0) scale(${cardScale.toFixed(4)}) rotateX(${lerp(10, 0, cardIn).toFixed(2)}deg)`;
+          els.s5Card.style.filter = cardBlur > 0.2 ? `blur(${cardBlur.toFixed(2)}px)` : 'none';
+
+          applyBlurReveal(els.s5Brand, progress(t, 11.68, 12.28), 0, 26, 10);
+          applyBlurReveal(els.s5Desc, progress(t, 11.82, 12.38), 0, 22, 8);
+          applyBlurReveal(els.s5Url, progress(t, 11.96, 12.52), 0, 22, 8);
+
+          const ctaIn = easeOutBack(progress(t, 12.15, 12.82));
+          const ctaPulse = 1 + Math.sin(Math.max(0, t - 12.8) * 3.8) * 0.025;
+          els.s5Cta.style.opacity = easeOutCubic(progress(t, 12.15, 12.68)).toFixed(4);
+          els.s5Cta.style.transform = `translate3d(0, ${lerp(28, 0, clamp01(ctaIn)).toFixed(1)}px, 0) scale(${(lerp(0.92, 1.0, clamp01(ctaIn)) * ctaPulse).toFixed(4)})`;
+
+          const s5SheenP = progress(t, 12.15, 13.75);
+          els.s5Sheen.style.transform = `translate3d(${lerp(-180, 340, easeInOutCubic(s5SheenP)).toFixed(1)}%, 0, 0) rotate(22deg)`;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6. Playback Engine & External Controls
+         ---------------------------------------------------------------------- */
+      const btnRestart = document.getElementById('btn-restart');
+      const btnPause = document.getElementById('btn-pause');
+      const toggleSnow = document.getElementById('toggle-snow');
+      const toggleLoop = document.getElementById('toggle-loop');
+      const sliderEl = document.getElementById('timeline-slider');
+      const timeReadout = document.getElementById('time-readout');
+      const sceneLabel = document.getElementById('scene-label');
+      const jumpButtons = Array.from(document.querySelectorAll('[data-jump]'));
+
+      let currentTime = 0;
+      let isPlaying = true;
+      let isLooping = false;
+      let lastFrame = performance.now();
+
+      const SCENE_NAMES = [
+        { start: 0.0, label: 'Сцена 1 • Хук' },
+        { start: 2.5, label: 'Сцена 2 • Интерфейс ПК' },
+        { start: 6.0, label: 'Сцена 3 • Фокус и свечи' },
+        { start: 9.0, label: 'Сцена 4 • Экосистема' },
+        { start: 11.5, label: 'Сцена 5 • Финал' }
+      ];
+
+      function updateControlUI() {
+        sliderEl.value = currentTime.toFixed(2);
+        timeReadout.textContent = `${currentTime.toFixed(2)} / ${DURATION.toFixed(2)} с`;
+        btnPause.textContent = isPlaying ? 'Пауза' : 'Продолжить';
+
+        let activeIdx = 0;
+        for (let i = SCENE_NAMES.length - 1; i >= 0; i -= 1) {
+          if (currentTime >= SCENE_NAMES[i].start) {
+            activeIdx = i;
+            break;
+          }
+        }
+        sceneLabel.textContent = SCENE_NAMES[activeIdx].label;
+        jumpButtons.forEach((btn, idx) => btn.classList.toggle('is-active', idx === activeIdx));
+      }
+
+      function restart() {
+        currentTime = 0;
+        isPlaying = true;
+        lastFrame = performance.now();
+        renderTimeline(currentTime);
+        updateControlUI();
+      }
+
+      function togglePause() {
+        if (!isPlaying && currentTime >= DURATION) {
+          restart();
+          return;
+        }
+        isPlaying = !isPlaying;
+        lastFrame = performance.now();
+        updateControlUI();
+      }
+
+      btnRestart.addEventListener('click', restart);
+      btnPause.addEventListener('click', togglePause);
+
+      toggleSnow.addEventListener('change', () => {
+        snowEnabled = toggleSnow.checked;
+        stageEl.classList.toggle('no-snow', !snowEnabled);
+        if (!snowEnabled) {
+          sCtx.clearRect(0, 0, STAGE_W, STAGE_H);
+        }
+      });
+
+      toggleLoop.addEventListener('change', () => {
+        isLooping = toggleLoop.checked;
+      });
+
+      sliderEl.addEventListener('input', () => {
+        currentTime = parseFloat(sliderEl.value) || 0;
+        renderTimeline(currentTime);
+        updateControlUI();
+      });
+
+      jumpButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTime = parseFloat(btn.getAttribute('data-jump')) || 0;
+          lastFrame = performance.now();
+          renderTimeline(currentTime);
+          updateControlUI();
+        });
+      });
+
+      // Keyboard shortcuts: Space = Start/Restart, P = Pause/Resume
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          restart();
+        } else if (e.code === 'KeyP') {
+          e.preventDefault();
+          togglePause();
+        }
+      });
+
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min((now - lastFrame) / 1000, 0.05);
+        lastFrame = now;
+
+        // Snow keeps falling gently even when paused or held on final frame
+        updateSnow(dt);
+
+        if (isPlaying) {
+          currentTime += dt;
+          if (currentTime >= DURATION) {
+            if (isLooping) {
+              currentTime = currentTime % DURATION;
+            } else {
+              currentTime = DURATION;
+              isPlaying = false;
+            }
+          }
+          renderTimeline(currentTime);
+          updateControlUI();
+        }
+      }
+
+      // Initial paint & start
+      renderTimeline(0);
+      updateControlUI();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="classic" data-festive="on">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kairo v1.2 — задачи, календарь и фокус в эстетике жидкого стекла</title>
+  <meta name="description" content="Kairo v1.2 — ежедневник, трекер привычек, цели, отсчёт и 18 тающих свечей фокуса в эстетике iOS Liquid Glass. Бесплатно на Windows, Android, iOS, macOS и в браузере.">
+  <meta name="theme-color" content="#06080f">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Favicon & App Icons -->
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+
+  <!-- Open Graph / Telegram / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Kairo">
+  <meta property="og:title" content="Kairo v1.2 — задачи, календарь и фокус">
+  <meta property="og:description" content="Ежедневник, цели, привычки и 18 тающих свечей фокуса в эстетике жидкого стекла. Новогоднее обновление v1.2 для Windows, Android, iOS и Web.">
+  <meta property="og:url" content="https://ephemeral-toffee-0a3cd5.netlify.app">
+  <meta property="og:image" content="screenshots/Kairo_Ep5CTjHOsd.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1078">
+  <meta property="og:image:alt" content="Интерфейс Kairo v1.2 — фокус со свечами и новогодняя тема Liquid Glass">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kairo v1.2 — задачи, календарь и фокус">
+  <meta name="twitter:description" content="Ежедневник, цели, привычки и 18 свечей фокуса в эстетике жидкого стекла. Windows, Android, iOS и Web.">
+  <meta name="twitter:image" content="screenshots/Kairo_Ep5CTjHOsd.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(114859043, "init", {
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true,
+      webvisor: true
+    });
+  </script>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114859043" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- Ambient Background Orbs (GPU transform/opacity only, 60 FPS) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+  </div>
+
+  <!-- Festive Snowfall Canvas (60 FPS, pointer-events: none) -->
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimalist Festive Garland along the top edge (Kairo 1.2 style) -->
+  <div class="festive-garland" aria-hidden="true">
+    <svg class="garland-svg" viewBox="0 0 1440 44" preserveAspectRatio="none" fill="none">
+      <defs>
+        <radialGradient id="g-gold" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.95"/>
+          <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.38"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g-ice" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+          <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.40"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g-mint" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d1fae5" stop-opacity="0.92"/>
+          <stop offset="45%" stop-color="#10b981" stop-opacity="0.36"/>
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g-rose" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe4e6" stop-opacity="0.92"/>
+          <stop offset="45%" stop-color="#fb7185" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- Delicate catenary wire -->
+      <path class="garland-wire" d="M0 4 Q120 26 240 6 T480 6 T720 6 T960 6 T1200 6 T1440 4" stroke="rgba(226, 238, 255, 0.20)" stroke-width="1.1"/>
+      <!-- Soft twinkling micro-bulbs -->
+      <g class="garland-bulb bulb-a"><circle cx="72" cy="14" r="11" fill="url(#g-gold)"/><circle cx="72" cy="14" r="2.6" fill="#fef3c7"/></g>
+      <g class="garland-bulb bulb-b"><circle cx="168" cy="15" r="11" fill="url(#g-ice)"/><circle cx="168" cy="15" r="2.5" fill="#e0f2fe"/></g>
+      <g class="garland-bulb bulb-c"><circle cx="288" cy="12" r="11" fill="url(#g-mint)"/><circle cx="288" cy="12" r="2.4" fill="#d1fae5"/></g>
+      <g class="garland-bulb bulb-a"><circle cx="384" cy="16" r="11" fill="url(#g-gold)"/><circle cx="384" cy="16" r="2.6" fill="#fef3c7"/></g>
+      <g class="garland-bulb bulb-d"><circle cx="480" cy="8" r="10" fill="url(#g-rose)"/><circle cx="480" cy="8" r="2.3" fill="#ffe4e6"/></g>
+      <g class="garland-bulb bulb-b"><circle cx="576" cy="16" r="11" fill="url(#g-ice)"/><circle cx="576" cy="16" r="2.6" fill="#e0f2fe"/></g>
+      <g class="garland-bulb bulb-a"><circle cx="672" cy="12" r="11" fill="url(#g-gold)"/><circle cx="672" cy="12" r="2.5" fill="#fef3c7"/></g>
+      <g class="garland-bulb bulb-c"><circle cx="768" cy="12" r="11" fill="url(#g-mint)"/><circle cx="768" cy="12" r="2.5" fill="#d1fae5"/></g>
+      <g class="garland-bulb bulb-b"><circle cx="864" cy="16" r="11" fill="url(#g-ice)"/><circle cx="864" cy="16" r="2.6" fill="#e0f2fe"/></g>
+      <g class="garland-bulb bulb-a"><circle cx="960" cy="8" r="10" fill="url(#g-gold)"/><circle cx="960" cy="8" r="2.4" fill="#fef3c7"/></g>
+      <g class="garland-bulb bulb-d"><circle cx="1056" cy="16" r="11" fill="url(#g-rose)"/><circle cx="1056" cy="16" r="2.4" fill="#ffe4e6"/></g>
+      <g class="garland-bulb bulb-c"><circle cx="1152" cy="12" r="11" fill="url(#g-mint)"/><circle cx="1152" cy="12" r="2.5" fill="#d1fae5"/></g>
+      <g class="garland-bulb bulb-a"><circle cx="1272" cy="15" r="11" fill="url(#g-gold)"/><circle cx="1272" cy="15" r="2.6" fill="#fef3c7"/></g>
+      <g class="garland-bulb bulb-b"><circle cx="1368" cy="14" r="11" fill="url(#g-ice)"/><circle cx="1368" cy="14" r="2.5" fill="#e0f2fe"/></g>
+    </svg>
+  </div>
+
+  <!-- Top Liquid Glass Header -->
+  <header class="site-header">
+    <div class="header-inner glass-bar">
+      <div class="header-left">
+        <a href="#top" class="brand" aria-label="Kairo — на главную">
+          <img src="assets/icon.png" alt="Иконка Kairo" class="brand-icon" width="32" height="32">
+          <span class="brand-name">Kairo</span>
+        </a>
+
+        <div class="header-controls">
+          <!-- 5 Accent Theme Dots -->
+          <div class="accent-switcher" role="group" aria-label="Выбор цветового акцента">
+            <button type="button" class="accent-dot is-active" data-theme-set="classic" aria-label="Классический" aria-pressed="true" title="Классический"></button>
+            <button type="button" class="accent-dot" data-theme-set="ice" aria-label="Ледяной синий" aria-pressed="false" title="Ледяной синий"></button>
+            <button type="button" class="accent-dot" data-theme-set="amber" aria-label="Тёплый янтарь" aria-pressed="false" title="Тёплый янтарь"></button>
+            <button type="button" class="accent-dot" data-theme-set="emerald" aria-label="Изумруд" aria-pressed="false" title="Изумруд"></button>
+            <button type="button" class="accent-dot" data-theme-set="lavender" aria-label="Лаванда" aria-pressed="false" title="Лаванда"></button>
+          </div>
+
+          <!-- New Year Mode Toggle (Garland + Snow) -->
+          <button type="button" id="festive-toggle" class="festive-toggle is-active" aria-pressed="true" aria-label="Новогодний режим (гирлянда и снег)" title="Новогодний режим: вкл/выкл">
+            <svg class="festive-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="2" x2="12" y2="22"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+              <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+              <path d="m9 4 3 3 3-3"/>
+              <path d="m9 20 3-3 3 3"/>
+              <path d="m4 9 3 3-3 3"/>
+              <path d="m20 9-3 3 3 3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Навигация по странице">
+        <a href="#features" class="nav-link">Что нового</a>
+        <a href="#gallery" class="nav-link">Интерфейс</a>
+        <a href="#download" class="nav-link">Скачать</a>
+        <a href="#pricing" class="nav-link">Тарифы</a>
+      </nav>
+
+      <a href="#download" class="btn-glass btn-glass--sm header-cta">Установить</a>
+    </div>
+  </header>
+
+  <main id="top" class="page-main">
+    <!-- Экран 1: Hero -->
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <img src="assets/icon.png" alt="" class="hero-badge-icon" width="22" height="22">
+            <span>❄️ Kairo v1.2 • Windows, Android, Web и iOS</span>
+          </div>
+
+          <h1 class="hero-title">
+            Ежедневник, привычки и&nbsp;фокус в&nbsp;эстетике жидкого стекла
+          </h1>
+
+          <p class="hero-subtitle">
+            Гибкий календарь с&nbsp;целями и&nbsp;вкладкой «Отсчёт», 18&nbsp;тающих свечей с&nbsp;Искрами фокуса&nbsp;(✦), прозрачные виджеты Liquid Glass и&nbsp;новогодняя атмосфера — бесплатно на&nbsp;всех устройствах.
+          </p>
+
+          <div class="hero-actions">
+            <a id="smart-cta" href="https://kairusyp.github.io/kairo-app/" data-goal="open_web" class="btn-glass btn-glass--primary" target="_blank" rel="noopener noreferrer">
+              <span class="btn-icon" id="smart-cta-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <span id="smart-cta-label">Открыть веб-версию</span>
+            </a>
+
+            <a href="https://kairusyp.github.io/kairo-app/" data-link="web" data-goal="open_web" class="btn-glass btn-glass--secondary" target="_blank" rel="noopener noreferrer">
+              <span>Открыть в браузере</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+
+          <a href="#download" class="hero-anchor">
+            <span>Все платформы</span>
+            <span class="hero-anchor-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <!-- Hero Showcase Composition: Real v1.2 Windows + Android screenshots without cropping -->
+        <div class="hero-stage reveal" id="hero-stage">
+          <button type="button" class="mockup-card mockup-card--left glass-frame" data-parallax="14" data-lightbox-id="win-focus" aria-label="Открыть скриншот Фокуса на Windows на весь экран">
+            <span class="mockup-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <img src="screenshots/Kairo_Ep5CTjHOsd.jpg" width="1920" height="1078" alt="Kairo v1.2 на Windows — фокус со свечой «Мёд и корица» и Искры" loading="eager" decoding="async">
+          </button>
+
+          <button type="button" class="mockup-card mockup-card--main glass-frame" data-parallax="7" data-lightbox-id="win-calendar" aria-label="Открыть скриншот Календаря на Windows на весь экран">
+            <span class="mockup-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <img src="screenshots/Kairo_bYtkEAP3P7.jpg" width="1920" height="1078" alt="Kairo v1.2 на Windows — календарь, цели недели и новогодняя тема" loading="eager" decoding="async">
+          </button>
+
+          <button type="button" class="mockup-card mockup-card--phone glass-frame" data-parallax="16" data-lightbox-id="and-focus" aria-label="Открыть скриншот Фокуса на Android на весь экран">
+            <span class="phone-notch" aria-hidden="true"></span>
+            <img src="screenshots/photo_2026-12-02_00-28-36.jpg" width="628" height="1280" alt="Kairo v1.2 на Android — таймер фокуса со свечой и новогодней гирляндой" loading="eager" decoding="async">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Экран 2: Возможности и Что нового в v1.2 -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Возможности • Что нового в v1.2</span>
+          <h2 class="section-title">Большое обновление в&nbsp;эстетике жидкого стекла</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card glass-panel reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"/>
+                <circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"/>
+                <circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"/>
+                <circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"/>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Темы, карточки и новогодний стиль</h3>
+            <p class="bento-text">
+              8&nbsp;тем оформления, 5&nbsp;стилей карточек, 6&nbsp;прозрачных иконок, новогодняя тема с&nbsp;мягким снегом и&nbsp;режим «Без темы» — всё синхронизируется между устройствами и&nbsp;работает даже без аккаунта.
+            </p>
+            <div class="bento-tags">
+              <span class="chip">8 тем и 5 стилей</span>
+              <span class="chip">6 прозрачных иконок</span>
+              <span class="chip">Новогодняя тема</span>
+              <span class="chip">Режим «Без темы»</span>
+            </div>
+          </article>
+
+          <article class="bento-card glass-panel reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2c1.4 2 2.5 3.4 2.5 5a2.5 2.5 0 0 1-5 0c0-1.6 1.1-3 2.5-5Z"/>
+                <rect x="8.5" y="10" width="7" height="11" rx="2"/>
+                <line x1="6" y1="21" x2="18" y2="21"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Фокус со свечами и Искры&nbsp;(✦)</h3>
+            <p class="bento-text">
+              Экономика «Искр фокуса»&nbsp;(✦), 18&nbsp;тающих свечей, секундомер-свеча (5&nbsp;моделей), 12&nbsp;эффектов рангов и&nbsp;анимация Level&nbsp;Up — плюс встроенный микшер звуков и&nbsp;режим поверх всех окон.
+            </p>
+            <div class="bento-tags">
+              <span class="chip">Искры фокуса ✦</span>
+              <span class="chip">18 тающих свечей</span>
+              <span class="chip">Секундомер-свеча (5)</span>
+              <span class="chip">12 рангов и Level Up</span>
+            </div>
+          </article>
+
+          <article class="bento-card glass-panel reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="4"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+                <path d="m9 15 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Календарь, цели и «Отсчёт»</h3>
+            <p class="bento-text">
+              Гибкие повторы задач, цели на&nbsp;неделю и&nbsp;месяц, вкладка «Отсчёт», масштабирование сетки календаря (включая жест щипка на&nbsp;Android) и&nbsp;скрытие привычек в&nbsp;режиме «Месяц».
+            </p>
+            <div class="bento-tags">
+              <span class="chip">Гибкие повторы</span>
+              <span class="chip">Цели недели и месяца</span>
+              <span class="chip">Вкладка «Отсчёт»</span>
+              <span class="chip">Масштаб сетки</span>
+            </div>
+          </article>
+
+          <article class="bento-card glass-panel reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9" rx="2"/>
+                <rect x="14" y="3" width="7" height="5" rx="2"/>
+                <rect x="14" y="12" width="7" height="9" rx="2"/>
+                <rect x="3" y="16" width="7" height="5" rx="2"/>
+              </svg>
+            </div>
+            <h3 class="bento-title">Виджеты Liquid Glass и 60&nbsp;FPS</h3>
+            <p class="bento-text">
+              Прозрачные кликабельные виджеты Liquid Glass для рабочего стола, обновлённые нативные уведомления на&nbsp;Android, трекер привычек с&nbsp;сериями и&nbsp;оптимизация интерфейса под стабильные 60&nbsp;FPS.
+            </p>
+            <div class="bento-tags">
+              <span class="chip">Виджеты Liquid Glass</span>
+              <span class="chip">Уведомления Android</span>
+              <span class="chip">Оптимизация 60 FPS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Экран 3: Галерея интерфейса (Windows + Android, реальные пропорции) -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Интерфейс v1.2</span>
+          <h2 class="section-title">Реальные экраны Windows и&nbsp;Android</h2>
+        </div>
+
+        <div class="gallery-wrap reveal">
+          <div class="gallery-tabs" role="tablist" aria-label="Фильтр скриншотов по платформе">
+            <button type="button" class="gallery-tab is-active" role="tab" aria-selected="true" data-gallery-filter="all">Все экраны (8)</button>
+            <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-filter="windows">Windows (3)</button>
+            <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-filter="android">Android (5)</button>
+          </div>
+
+          <!-- Windows Group (Horizontal 16:9) -->
+          <div class="gallery-group" data-gallery-group="windows">
+            <div class="gallery-group-head">
+              <div class="gallery-group-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 5.55 10.35 4.5v7.1H3V5.55Zm8.4-1.2L21 3v8.6h-9.6V4.35ZM3 12.6h7.35v7.05L3 18.6v-6Zm8.4 0H21v8.6l-9.6-1.35V12.6Z"/>
+                </svg>
+                <span>Windows — настольное приложение</span>
+              </div>
+              <span class="gallery-group-hint">Нажмите на скриншот для просмотра во весь экран</span>
+            </div>
+
+            <div class="shots-grid shots-grid--windows" id="shots-windows"></div>
+          </div>
+
+          <!-- Android Group (Vertical Phone Ratio) -->
+          <div class="gallery-group" data-gallery-group="android">
+            <div class="gallery-group-head">
+              <div class="gallery-group-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="2" width="12" height="20" rx="3"/>
+                  <line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+                <span>Android — мобильное приложение</span>
+              </div>
+              <span class="gallery-group-hint">Вертикальные экраны в реальных пропорциях</span>
+            </div>
+
+            <div class="shots-grid shots-grid--android" id="shots-android"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Экран 4: Скачать Kairo v1.2 -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Загрузка v1.2</span>
+          <h2 class="section-title">Скачать Kairo</h2>
+        </div>
+
+        <div class="download-grid">
+          <!-- Windows -->
+          <article class="download-card glass-panel reveal" data-platform-card="windows">
+            <div class="download-card-head">
+              <div class="platform-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 5.55 10.35 4.5v7.1H3V5.55Zm8.4-1.2L21 3v8.6h-9.6V4.35ZM3 12.6h7.35v7.05L3 18.6v-6Zm8.4 0H21v8.6l-9.6-1.35V12.6Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="download-title">Windows</h3>
+                <span class="platform-badge">Настольное приложение • ~88 МБ</span>
+              </div>
+            </div>
+
+            <p class="download-meta">Windows 10 / 11 • v1.2 • Трей и режим поверх окон</p>
+
+            <div class="download-actions">
+              <a href="https://github.com/Kairusyp/Kairo/releases/download/v1.2/Kairo-Setup-1.2.exe" data-link="windows" data-goal="download_windows" class="btn-glass btn-glass--primary btn-glass--block">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Скачать для Windows (.exe)</span>
+              </a>
+              <span class="download-size-note">Версия v1.2 • ~88 МБ • Прямая загрузка</span>
+            </div>
+          </article>
+
+          <!-- Android -->
+          <article class="download-card glass-panel reveal" data-platform-card="android">
+            <div class="download-card-head">
+              <div class="platform-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 10v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
+                  <path d="M5 10h14"/>
+                  <path d="M7.5 10a4.5 4.5 0 0 1 9 0"/>
+                  <line x1="9" y1="5.5" x2="7.5" y2="3.5"/>
+                  <line x1="15" y1="5.5" x2="16.5" y2="3.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="download-title">Android</h3>
+                <span class="platform-badge">Мобильное приложение • ~4.6 МБ</span>
+              </div>
+            </div>
+
+            <p class="download-meta">Android 7+ • v1.2 • Виджеты Liquid Glass и уведомления</p>
+
+            <div class="download-actions">
+              <a href="https://github.com/Kairusyp/Kairo/releases/download/v1.2/Kairo1.2.apk" data-link="android" data-goal="download_android" class="btn-glass btn-glass--primary btn-glass--block">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Скачать APK (v1.2)</span>
+              </a>
+              <span class="download-size-note">Версия v1.2 • ~4.6 МБ • Прямая загрузка</span>
+
+              <!-- Легко заменить на реальную ссылку в script.js -> KAIRO_LINKS.rustore -->
+              <a href="#rustore-soon" data-link="rustore" data-goal="download_android" class="btn-glass btn-glass--secondary btn-glass--block is-soon" aria-disabled="true">
+                <span>Скоро в RuStore</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Web & iOS / macOS -->
+          <article class="download-card glass-panel reveal" data-platform-card="web">
+            <div class="download-card-head">
+              <div class="platform-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <line x1="3.6" y1="9" x2="20.4" y2="9"/>
+                  <line x1="3.6" y1="15" x2="20.4" y2="15"/>
+                  <path d="M12 3a14.5 14.5 0 0 0 0 18"/>
+                  <path d="M12 3a14.5 14.5 0 0 1 0 18"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="download-title">Web и iOS / macOS</h3>
+                <span class="platform-badge">PWA • v1.2 • Без установки</span>
+              </div>
+            </div>
+
+            <p class="download-meta">Работает в любом браузере и ставится на главный экран</p>
+
+            <div class="download-actions">
+              <a href="https://kairusyp.github.io/kairo-app/" data-link="web" data-goal="open_web" class="btn-glass btn-glass--primary btn-glass--block" target="_blank" rel="noopener noreferrer">
+                <span>Открыть веб-версию</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+
+              <details class="ios-guide">
+                <summary class="ios-guide-summary">
+                  <span>Как установить на iPhone/iPad</span>
+                  <svg class="ios-guide-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <ol class="ios-guide-steps">
+                  <li>Откройте веб-версию Kairo в браузере <strong>Safari</strong>.</li>
+                  <li>Нажмите кнопку <strong>«Поделиться»</strong> в нижней панели экрана.</li>
+                  <li>Выберите <strong>«На экран „Домой“»</strong> и нажмите <strong>«Добавить»</strong>.</li>
+                </ol>
+              </details>
+            </div>
+          </article>
+        </div>
+
+        <!-- Компактный Гайд по установке -->
+        <div class="install-guide glass-panel reveal" id="install-guide">
+          <div class="install-guide-head">
+            <div class="install-guide-title-wrap">
+              <span class="install-guide-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="16" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="install-guide-title">Гайд по установке</h3>
+                <p class="install-guide-sub">Короткая подсказка, если система показывает стандартное предупреждение</p>
+              </div>
+            </div>
+
+            <div class="install-tabs" role="tablist" aria-label="Инструкция по установке Kairo">
+              <button type="button" class="install-tab is-active" role="tab" aria-selected="true" data-install-tab="android">Android (.apk)</button>
+              <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab="windows">Windows (.exe)</button>
+              <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab="web">Web-версия</button>
+            </div>
+          </div>
+
+          <div class="install-panels">
+            <div class="install-panel" role="tabpanel" data-install-panel="android">
+              <ol class="install-steps">
+                <li>Нажмите <strong>«Скачать APK (v1.2)»</strong>. Если браузер покажет стандартное сообщение «Файл может быть опасным», нажмите <strong>«Всё равно скачать»</strong>.</li>
+                <li>Откройте загруженный файл <code>Kairo1.2.apk</code> и при запросе разрешите установку из браузера.</li>
+                <li>Если сработает <strong>Google Play Защита</strong>, нажмите <strong>«Подробнее» → «Всё равно установить»</strong>. Это обычная проверка для приложений, скачанных напрямую с сайта (релиз в RuStore уже на модерации).</li>
+              </ol>
+            </div>
+
+            <div class="install-panel" role="tabpanel" data-install-panel="windows" hidden>
+              <ol class="install-steps">
+                <li>Скачайте и запустите установщик <code>Kairo-Setup-1.2.exe</code>.</li>
+                <li>Если появится окно <strong>Windows SmartScreen</strong> («Система Windows защитила ваш компьютер»), нажмите <strong>«Подробнее» → «Выполнить в любом случае»</strong>. Предупреждение связано только с тем, что это новое инди-приложение.</li>
+              </ol>
+            </div>
+
+            <div class="install-panel" role="tabpanel" data-install-panel="web" hidden>
+              <p class="install-web-note">
+                Kairo можно сразу открыть и протестировать прямо в браузере без установки, а позже скачать приложение на Windows или Android — все задачи, привычки и прогресс синхронизируются через аккаунт.
+                <a href="https://kairusyp.github.io/kairo-app/" data-link="web" data-goal="open_web" class="inline-link" target="_blank" rel="noopener noreferrer">Открыть веб-версию ↗</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Сообщество и соцсети -->
+        <div class="community-panel glass-panel reveal" id="community">
+          <div class="community-head">
+            <h3 class="community-title">Сообщество и соцсети</h3>
+            <p class="community-sub">Следите за обновлениями Kairo, обзорами новых функций и промокодами</p>
+          </div>
+
+          <div class="social-grid">
+            <a href="https://t.me/kairo_planner" data-link="telegram" data-goal="open_telegram" class="social-btn social-btn--tg" target="_blank" rel="noopener noreferrer">
+              <span class="social-btn-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21.6 4.2a1 1 0 0 0-1.08-.14L2.9 11.45a.98.98 0 0 0 .06 1.83l4.52 1.56 1.75 5.42a.95.95 0 0 0 1.58.38l2.58-2.55 4.42 3.25a1 1 0 0 0 1.56-.6l3-15.48a1 1 0 0 0-.77-1.06ZM9.36 14.32l8.53-6.25-6.64 7.72-.26 3.01-1.36-4.21-.27-.27Z"/>
+                </svg>
+              </span>
+              <span class="social-btn-copy">
+                <strong class="social-btn-name">Telegram-канал</strong>
+                <span class="social-btn-desc">Новости, обновления и промокоды</span>
+              </span>
+            </a>
+
+            <a href="https://www.youtube.com/@KairoPlanner" class="social-btn social-btn--yt" target="_blank" rel="noopener noreferrer">
+              <span class="social-btn-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.62V8.38L15.88 12 9.6 15.62Z"/>
+                </svg>
+              </span>
+              <span class="social-btn-copy">
+                <strong class="social-btn-name">YouTube</strong>
+                <span class="social-btn-desc">YouTube — обзоры и обновления</span>
+              </span>
+            </a>
+
+            <a href="https://vk.ru/kairo_planner" class="social-btn social-btn--vk" target="_blank" rel="noopener noreferrer">
+              <span class="social-btn-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13.16 18.94c-6.28 0-9.86-4.3-10.01-11.46h3.14c.1 5.26 2.42 7.49 4.25 7.95V7.48h2.96v4.54c1.8-.19 3.69-2.26 4.33-4.54h2.96a8.85 8.85 0 0 1-4.08 5.71 9.15 9.15 0 0 1 4.79 5.75h-3.26c-.7-2.18-2.44-3.86-4.74-4.09v4.09h-.34Z"/>
+                </svg>
+              </span>
+              <span class="social-btn-copy">
+                <strong class="social-btn-name">ВКонтакте</strong>
+                <span class="social-btn-desc">ВКонтакте — новости и сообщество</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок: Тарифы -->
+    <section id="pricing" class="section pricing-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Тарифы</span>
+          <h2 class="section-title">Прозрачные и фиксированные цены</h2>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- 1. Базовый -->
+          <article class="pricing-card glass-panel reveal">
+            <div class="pricing-card-head">
+              <span class="pricing-tier">Базовый</span>
+              <div class="pricing-price-row">
+                <span class="pricing-price">0&nbsp;₽</span>
+                <span class="pricing-period">навсегда</span>
+              </div>
+              <p class="pricing-desc">Всё необходимое для планирования каждого дня без ограничений по времени.</p>
+            </div>
+
+            <ul class="pricing-list">
+              <li>Задачи и календарь</li>
+              <li>Трекер привычек</li>
+              <li>Базовый таймер фокуса</li>
+              <li>Облачная синхронизация</li>
+            </ul>
+
+            <div class="pricing-actions">
+              <a href="#download" class="btn-glass btn-glass--secondary btn-glass--block">Скачать бесплатно</a>
+            </div>
+          </article>
+
+          <!-- 2. Kairo Pro (Месяц) -->
+          <article class="pricing-card glass-panel reveal">
+            <div class="pricing-card-head">
+              <span class="pricing-tier">Kairo Pro • Месяц</span>
+              <div class="pricing-price-row">
+                <span class="pricing-price">149&nbsp;₽</span>
+                <span class="pricing-period">за 1 месяц</span>
+              </div>
+              <p class="pricing-desc">Полный набор визуальной кастомизации и расширенной аналитики фокуса.</p>
+            </div>
+
+            <ul class="pricing-list">
+              <li>Живые темы оформления</li>
+              <li>Эксклюзивные свечи</li>
+              <li>Глубокая статистика за 30 дней и год</li>
+              <li>Карта активности</li>
+            </ul>
+
+            <div class="pricing-actions">
+              <a href="https://kairusyp.github.io/kairo-app/" data-link="web" data-goal="open_web" class="btn-glass btn-glass--secondary btn-glass--block" target="_blank" rel="noopener noreferrer">Оформить в приложении</a>
+            </div>
+          </article>
+
+          <!-- 3. Kairo Pro (Год) -->
+          <article class="pricing-card pricing-card--featured glass-panel reveal">
+            <div class="pricing-card-head">
+              <div class="pricing-tier-row">
+                <span class="pricing-tier">Kairo Pro • Год</span>
+                <span class="pricing-badge">Выгодно</span>
+              </div>
+              <div class="pricing-price-row">
+                <span class="pricing-price">990&nbsp;₽</span>
+                <span class="pricing-period">за 12 месяцев</span>
+              </div>
+              <p class="pricing-desc">Всё из Kairo Pro на целый год с фиксированной стоимостью.</p>
+            </div>
+
+            <ul class="pricing-list">
+              <li>Всё из Pro на 12 месяцев</li>
+              <li>Живые темы и эксклюзивные свечи</li>
+              <li>Глубокая статистика за 30 дней и год</li>
+              <li>Карта активности</li>
+            </ul>
+
+            <div class="pricing-actions">
+              <a href="https://kairusyp.github.io/kairo-app/" data-link="web" data-goal="open_web" class="btn-glass btn-glass--primary btn-glass--block" target="_blank" rel="noopener noreferrer">Оформить в приложении</a>
+            </div>
+          </article>
+
+          <!-- 4. Kairo Pro (Навсегда / Lifetime) -->
+          <article class="pricing-card pricing-card--lifetime glass-panel reveal">
+            <div class="pricing-card-head">
+              <div class="pricing-tier-row">
+                <span class="pricing-tier">Kairo Pro • Навсегда</span>
+                <span class="pricing-badge pricing-badge--gold">Lifetime ✦</span>
+              </div>
+              <div class="pricing-price-row">
+                <span class="pricing-price">1&nbsp;490&nbsp;₽</span>
+                <span class="pricing-period">единоразово</span>
+              </div>
+              <p class="pricing-desc">Вечный доступ ко всем функциям Pro без регулярных продлений.</p>
+            </div>
+
+            <ul class="pricing-list">
+              <li>Вечный доступ ко всем функциям Pro</li>
+              <li>Статус «Меценат» в профиле</li>
+              <li>Эксклюзивная золотая свеча</li>
+              <li>Все будущие возможности Pro</li>
+            </ul>
+
+            <div class="pricing-actions">
+              <a href="https://kairusyp.github.io/kairo-app/" data-link="web" data-goal="open_web" class="btn-glass btn-glass--secondary btn-glass--block" target="_blank" rel="noopener noreferrer">Оформить в приложении</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="pricing-footnote reveal">
+          Оплата и автоматическая активация Kairo Pro доступны в приложении (Windows, Android и Web) на условиях <a href="offer.html" class="inline-link">Публичной оферты</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Экран 5: Подвал -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-card glass-panel">
+        <div class="footer-pill">
+          Бесплатно • Без рекламы • Без навязчивой регистрации
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-brand">
+            <img src="assets/icon.png" alt="Kairo" width="24" height="24" class="footer-icon">
+            <span>Kairo</span>
+            <span class="footer-version">v1.2</span>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-socials" aria-label="Соцсети Kairo">
+              <a href="https://t.me/kairo_planner" data-link="telegram" data-goal="open_telegram" class="footer-telegram" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.6 4.2a1 1 0 0 0-1.08-.14L2.9 11.45a.98.98 0 0 0 .06 1.83l4.52 1.56 1.75 5.42a.95.95 0 0 0 1.58.38l2.58-2.55 4.42 3.25a1 1 0 0 0 1.56-.6l3-15.48a1 1 0 0 0-.77-1.06ZM9.36 14.32l8.53-6.25-6.64 7.72-.26 3.01-1.36-4.21-.27-.27Z"/>
+                </svg>
+                <span>Telegram</span>
+              </a>
+              <a href="https://www.youtube.com/@KairoPlanner" class="footer-social-icon footer-social-icon--yt" aria-label="YouTube — обзоры и обновления" title="YouTube — обзоры и обновления" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.62V8.38L15.88 12 9.6 15.62Z"/>
+                </svg>
+              </a>
+              <a href="https://vk.ru/kairo_planner" class="footer-social-icon footer-social-icon--vk" aria-label="ВКонтакте — новости и сообщество" title="ВКонтакте — новости и сообщество" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.16 18.94c-6.28 0-9.86-4.3-10.01-11.46h3.14c.1 5.26 2.42 7.49 4.25 7.95V7.48h2.96v4.54c1.8-.19 3.69-2.26 4.33-4.54h2.96a8.85 8.85 0 0 1-4.08 5.71 9.15 9.15 0 0 1 4.79 5.75h-3.26c-.7-2.18-2.44-3.86-4.74-4.09v4.09h-.34Z"/>
+                </svg>
+              </a>
+            </div>
+            <span class="footer-sep" aria-hidden="true">•</span>
+            <a href="offer.html">Публичная оферта</a>
+            <span class="footer-sep" aria-hidden="true">•</span>
+            <a href="support.html">Поддержка</a>
+            <span class="footer-sep" aria-hidden="true">•</span>
+            <a href="https://ephemeral-toffee-0a3cd5.netlify.app/privacy.html" data-link="privacy" target="_blank" rel="noopener noreferrer">
+              Политика конфиденциальности
+            </a>
+            <span class="footer-sep" aria-hidden="true">•</span>
+            <a href="mailto:kairo.sup@mail.ru" data-link="email">
+              kairo.sup@mail.ru
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Liquid Glass Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog glass-frame">
+      <div class="lightbox-header">
+        <div class="lightbox-meta">
+          <span class="lightbox-platform" id="lightbox-platform">Windows</span>
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+        <div class="lightbox-controls">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 8</span>
+          <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Предыдущий скриншот">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Следующий скриншот">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" class="lightbox-btn" data-lightbox-close aria-label="Закрыть просмотр">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
