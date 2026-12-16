@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kairo-planner.netlify.app/sitemap.xml
+Sitemap: https://kairusyp.github.io/kairo-site/sitemap.xml

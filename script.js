@@ -7,11 +7,11 @@
    */
   const KAIRO_LINKS = {
     web: 'https://kairusyp.github.io/kairo-app/',
-    privacy: 'https://ephemeral-toffee-0a3cd5.netlify.app/privacy.html',
+    privacy: 'https://kairusyp.github.io/kairo-app/privacy.html',
     windows: 'https://github.com/Kairusyp/Kairo/releases/download/v1.2/Kairo-Setup-1.2.exe',
     android: 'https://github.com/Kairusyp/Kairo/releases/download/v1.2/Kairo1.2.apk',
-    // Когда приложение выйдет в RuStore — просто вставьте URL сюда:
-    rustore: '',
+    // Прямая ссылка на страницу Kairo в RuStore
+    rustore: 'https://www.rustore.ru/catalog/app/com.glassplanner.app',
     telegram: 'https://t.me/kairo_planner',
     email: 'mailto:kairo.sup@mail.ru'
   };
@@ -182,12 +182,6 @@
           el.setAttribute('rel', 'noopener noreferrer');
           el.classList.remove('is-soon');
           el.removeAttribute('aria-disabled');
-          el.innerHTML = '<span>Открыть в RuStore</span>';
-        } else {
-          el.addEventListener('click', (e) => {
-            e.preventDefault();
-            showToast('Kairo скоро появится в RuStore — пока доступен прямой APK.');
-          });
         }
         return;
       }
@@ -216,6 +210,8 @@
     const os = detectOS();
     const cta = document.getElementById('smart-cta');
     const ctaLabel = document.getElementById('smart-cta-label');
+    const ctaIcon = document.getElementById('smart-cta-icon');
+    const heroRuStoreBtn = document.getElementById('hero-rustore-btn');
     if (!cta || !ctaLabel) return;
 
     const map = {
@@ -227,11 +223,11 @@
         external: false
       },
       android: {
-        label: 'Скачать APK для Android (v1.2)',
-        href: KAIRO_LINKS.android,
+        label: 'Скачать в RuStore',
+        href: KAIRO_LINKS.rustore,
         card: 'android',
         goal: 'download_android',
-        external: false
+        external: true
       },
       ios: {
         label: 'Открыть веб-версию (iOS)',
@@ -259,6 +255,16 @@
     const config = map[os] || map.web;
     ctaLabel.textContent = config.label;
     cta.setAttribute('data-goal', config.goal);
+
+    if (os === 'android') {
+      if (heroRuStoreBtn) heroRuStoreBtn.hidden = true;
+      cta.classList.add('btn-glass--rustore-primary');
+      if (ctaIcon) {
+        ctaIcon.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
+      }
+    } else if (heroRuStoreBtn) {
+      heroRuStoreBtn.hidden = false;
+    }
 
     if (config.href) {
       cta.setAttribute('href', config.href);
